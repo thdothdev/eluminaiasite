@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=Schibsted+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400&display=block" rel="stylesheet">
 <style>
     * { box-sizing: border-box; margin: 0; }
-    html, body { width: 1200px; height: 630px; overflow: hidden; background: #05070d; color: #e9edf6; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; background: #ffffff; color: #0b1020; }
     body { position: relative; font-family: "Schibsted Grotesk", sans-serif; }
     canvas { position: absolute; inset: 0; }
     .wrap { position: relative; display: flex; height: 100%; flex-direction: column; padding: 64px 72px 56px; }
@@ -22,20 +22,20 @@
         line-height: 0.96;
         letter-spacing: -0.045em;
     }
-    h1 em { font-style: normal; color: #93a6ff; }
+    h1 em { font-style: normal; color: #2f4fe0; }
     .flow { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; padding-top: 20px; }
-    .flow::before { content: ""; position: absolute; top: 0; left: -72px; right: -72px; height: 1px; background: rgba(148, 163, 200, 0.22); }
-    .flow span { position: relative; color: #8f99ae; font-size: 20px; }
-    .flow span::before { content: ""; position: absolute; top: -24px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #121a2c; box-shadow: 0 0 0 1px rgba(148, 163, 200, 0.4); }
-    .flow span:last-child { color: #e9edf6; }
-    .flow span:last-child::before { background: #4f70ff; box-shadow: 0 0 0 4px rgba(79, 112, 255, 0.3); }
-    .url { position: absolute; top: 72px; right: 72px; color: #8f99ae; font-family: "IBM Plex Mono", monospace; font-size: 18px; }
+    .flow::before { content: ""; position: absolute; top: 0; left: -72px; right: -72px; height: 1px; background: rgba(15, 23, 42, 0.16); }
+    .flow span { position: relative; color: #586174; font-size: 20px; }
+    .flow span::before { content: ""; position: absolute; top: -24px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #eef1f8; box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25); }
+    .flow span:last-child { color: #0b1020; }
+    .flow span:last-child::before { background: #3655dc; box-shadow: 0 0 0 4px rgba(54, 85, 220, 0.18); }
+    .url { position: absolute; top: 72px; right: 72px; color: #586174; font-family: "IBM Plex Mono", monospace; font-size: 18px; }
 </style>
 </head>
 <body>
 <canvas id="c" width="1200" height="630"></canvas>
 <div class="wrap">
-    <img class="logo" src="assets/logo.png" alt="">
+    <img class="logo" src="assets/logo2.png" alt="">
     <span class="url">eluminaia.vercel.app</span>
     <h1>Sua operação andando <em>sem depender de você</em></h1>
     <div class="flow"><span>Sinais</span><span>Contexto</span><span>Decisão</span><span>Ação</span></div>
@@ -44,11 +44,11 @@
     // mesmos feixes do hero, num quadro parado
     const ctx = document.getElementById('c').getContext('2d');
     const w = 1200, h = 630, LINES = 30, t = 2.4;
-    ctx.globalCompositeOperation = 'lighter';
+    
     for (let i = 0; i < LINES; i++) {
         const k = i / (LINES - 1) - 0.5;
         const alpha = 0.05 + 0.3 * Math.pow(1 - Math.abs(k) * 2, 1.6);
-        ctx.strokeStyle = i % 5 === 0 ? `rgba(147,166,255,${alpha})` : `rgba(79,112,255,${alpha})`;
+        ctx.strokeStyle = i % 5 === 0 ? `rgba(37,65,196,${alpha})` : `rgba(54,85,220,${alpha * 0.8})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (let x = -20; x <= w + 20; x += 6) {

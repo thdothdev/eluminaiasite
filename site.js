@@ -31,7 +31,7 @@
 
         function draw() {
             ctx.clearRect(0, 0, w, h);
-            ctx.globalCompositeOperation = 'lighter';
+            ctx.globalCompositeOperation = 'source-over'; // fundo claro: linhas desenhadas por cima, sem somar luz
             mouse.x += (mouse.tx - mouse.x) * 0.08;
             mouse.y += (mouse.ty - mouse.y) * 0.08;
 
@@ -42,7 +42,7 @@
             for (let i = 0; i < LINES; i++) {
                 const k = i / (LINES - 1) - 0.5;              // -0.5 .. 0.5
                 const alpha = 0.06 + 0.32 * Math.pow(1 - Math.abs(k) * 2, 1.6);
-                ctx.strokeStyle = i % 5 === 0 ? `rgba(147,166,255,${alpha})` : `rgba(79,112,255,${alpha})`;
+                ctx.strokeStyle = i % 5 === 0 ? `rgba(37,65,196,${alpha})` : `rgba(54,85,220,${alpha * 0.8})`;
                 ctx.lineWidth = i % 7 === 0 ? 1.4 : 1;
                 ctx.beginPath();
                 for (let x = -20; x <= w + 20; x += step) {

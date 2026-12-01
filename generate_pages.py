@@ -43,7 +43,7 @@ def head(title, description, path, extra='', robots=''):
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#05070d">
+    <meta name="theme-color" content="#ffffff">
 {robots}    <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
     <title>{t}</title>
     <meta name="description" content="{d}">
@@ -52,11 +52,11 @@ def head(title, description, path, extra='', robots=''):
     <meta property="og:url" content="{url}">
     <meta property="og:title" content="{t}">
     <meta property="og:description" content="{d}">
-    <meta property="og:image" content="{BASE}/assets/og-image.png?v=3">
+    <meta property="og:image" content="{BASE}/assets/og-image.png?v=4">
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:title" content="{t}">
     <meta property="twitter:description" content="{d}">
-    <meta property="twitter:image" content="{BASE}/assets/og-image.png?v=3">
+    <meta property="twitter:image" content="{BASE}/assets/og-image.png?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="{FONTS}" rel="stylesheet">
