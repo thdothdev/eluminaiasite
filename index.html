@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#070a12">
-    <link rel='icon' type='image/png' href='assets/favicon.png?v=2'>
+    <meta name="theme-color" content="#05070d">
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
     <title>Elumina IA | IA, Automação e Software sob medida</title>
     <meta name="description"
         content="Agentes de IA, automações, integrações, sistemas e experiências digitais sob medida para projetos de diferentes portes e setores.">
+
     <link rel="canonical" href="https://eluminaia.com/">
 
     <!-- Open Graph / Facebook -->
@@ -27,29 +28,16 @@
         content="Agentes de IA, automações, integrações, sistemas e experiências digitais sob medida para projetos de diferentes portes e setores.">
     <meta property="twitter:image" content="https://eluminaia.com/assets/og-image.png">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Spline+Sans+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=Schibsted+Grotesk:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <!-- Tailwind CSS (CDN) -->
+    <!-- utilitários usados pelos modais e pelo script.js compartilhado -->
     <link rel="stylesheet" href="tailwind-build.css">
-
-    <!-- Lucide Icons -->
-    <!-- Lucide: `defer` tira do caminho da primeira renderização (eram ~97KB bloqueando o
-         <head>); versão fixada elimina o redirect do @latest e evita quebra surpresa.
-         Seguro porque script.js só chama lucide.createIcons() dentro do DOMContentLoaded,
-         que dispara depois dos scripts deferidos. -->
+    <link rel="stylesheet" href="home.css?v=20261201">
     <script defer src="https://unpkg.com/lucide@1.28.0/dist/umd/lucide.min.js"></script>
-
-    <!-- GSAP + ScrollTrigger (47,6 KB comprimidos), usados só pelo traço da seção Método.
-         Carregados apenas aqui: blog e artigo não têm essa seção e seguem sem a dependência.
-         `defer` mantém fora da primeira renderização; se falharem, a seção fica estática. -->
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -65,679 +53,323 @@
         ]
     }
     </script>
-
-    <style>
-        body {
-            background-color: #FFFFFF;
-            color: #0B0B12;
-        }
-
-        /* Dark sections (hero, urgency banner, diagnostico, final CTA) */
-        .section-dark {
-            background-color: #0B0B12;
-            color: #F5F6FA;
-        }
-
-        .glass-nav {
-            background: rgba(11, 11, 18, 0.9);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        /* Card on light backgrounds: flat, minimal, border only shows on hover */
-        .light-card {
-            background: #FFFFFF;
-            border: 1px solid #ECEDF2;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .light-card:hover {
-            border-color: #C7D2FE;
-            box-shadow: 0 8px 24px -8px rgba(11, 11, 18, 0.12);
-            transform: translateY(-4px);
-        }
-
-        /* Scroll reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .reveal {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #0052FF 0%, #00A3FF 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .gradient-bg {
-            background: linear-gradient(135deg, #0052FF 0%, #00A3FF 100%);
-        }
-    </style>
-    <link rel="stylesheet" href="style.css?v=20260909-article-covers">
     <meta name="google-site-verification" content="SeOyNOEPhskC3ZgAjyBDaT74avCYw5ZLLjl1-FtR0ks" />
 </head>
 
-<body class="site-home antialiased selection:bg-primary selection:text-white">
-    <!--
-    THESIS: Elumina transforma sinais operacionais dispersos em ação coordenada; recusa a hero genérica de IA com orbe, robô e grade de cards.
-    OWN-WORLD: Prancheta operacional azul-noturno, circuitos em cobalto, estados em azul-claro e linhas técnicas que organizam cada superfície.
-    STORY: O visitante reconhece seus gargalos, entende o alcance das soluções, vê como a Elumina constrói e solicita um diagnóstico.
-    FIRST VIEWPORT: Navegação escura, headline ampla à esquerda, circuito operacional vivo ocupando a base e CTA primário visível sem rolagem.
-    FORM: Operational Circuit, terceira direção fundamentada, seed e44d92b8.
-    FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
-    -->
+<body class="nv">
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-    <!-- Header -->
+    <!-- Navegação -->
     <header class="nav-pill-wrap">
-        <div class="glass-nav nav-pill flex">
-            <!-- Logo -->
-            <a href="#" class="flex items-center cursor-pointer group shrink-0" aria-label="Elumina IA — início">
-                <img src="assets/logo2.png?v=2" alt="Elumina IA Logo" width="900" height="266" class="h-12 w-auto object-contain">
+        <div class="nav-bar">
+            <a href="#" class="nav-logo" aria-label="Elumina IA — início">
+                <img src="assets/logo.png?v=2" alt="Elumina IA" width="900" height="266">
             </a>
-
-            <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center gap-8">
-                <a href="#solucoes" class="text-sm font-medium transition-colors">Soluções</a>
-                <a href="#aplicacoes" class="text-sm font-medium transition-colors">Aplicações</a>
-                <a href="#metodo" class="text-sm font-medium transition-colors">Método</a>
-                <a href="blog.html" class="text-sm font-medium transition-colors">Blog</a>
+            <nav class="nav-links" aria-label="Principal">
+                <a href="#solucoes">Soluções</a>
+                <a href="#aplicacoes">Aplicações</a>
+                <a href="#metodo">Método</a>
+                <a href="blog.html">Blog</a>
             </nav>
-
-            <!-- CTA -->
-            <div class="flex items-center gap-4">
-                <a href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20iniciar%20um%20diagn%C3%B3stico%20para%20entender%20como%20a%20Elumina%20pode%20ajudar%20no%20meu%20projeto."
-                    target="_blank" rel="noopener noreferrer"
-                    class="nav-cta nav-pill-cta hidden md:inline-flex items-center justify-center gap-2 font-semibold text-sm hover:bg-gray-200 transition-colors">
-                    <span>Fazer diagnóstico inicial</span>
-                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                </a>
-                <!-- Mobile Toggle -->
-                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
-                    <i data-lucide="menu" class="w-7 h-7"></i>
-                </button>
-            </div>
+            <a class="btn btn-primary btn-sm nav-cta" data-magnetic
+                href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20iniciar%20um%20diagn%C3%B3stico%20para%20entender%20como%20a%20Elumina%20pode%20ajudar%20no%20meu%20projeto."
+                target="_blank" rel="noopener noreferrer">
+                Fazer diagnóstico <i data-lucide="arrow-up-right"></i>
+            </a>
+            <button id="mobile-menu-btn" class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
         </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="nav-pill-menu md:hidden transition-all duration-300 ease-in-out opacity-0 -translate-y-4 pointer-events-none">
-            <div class="space-y-2">
-                <a href="#solucoes"
-                    class="block px-3 py-3 rounded-lg text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Soluções</a>
-                <a href="#aplicacoes"
-                    class="block px-3 py-3 rounded-lg text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Aplicações</a>
-                <a href="#metodo"
-                    class="block px-3 py-3 rounded-lg text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Método</a>
-                <a href="blog.html"
-                    class="block px-3 py-3 rounded-lg text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Blog</a>
-                <div class="pt-4 mt-4 border-t border-white/5">
-                    <a href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20iniciar%20um%20diagn%C3%B3stico%20para%20entender%20como%20a%20Elumina%20pode%20ajudar%20no%20meu%20projeto." target="_blank" rel="noopener noreferrer"
-                        class="gradient-bg block w-full text-center px-6 py-3 rounded-lg text-white font-bold hover:brightness-110">
-                        Fazer diagnóstico inicial
-                    </a>
-                </div>
-            </div>
+        <div id="mobile-menu" class="nav-mobile opacity-0 -translate-y-4 pointer-events-none">
+            <a href="#solucoes">Soluções</a>
+            <a href="#aplicacoes">Aplicações</a>
+            <a href="#metodo">Método</a>
+            <a href="blog.html">Blog</a>
+            <a class="btn btn-primary"
+                href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20iniciar%20um%20diagn%C3%B3stico%20para%20entender%20como%20a%20Elumina%20pode%20ajudar%20no%20meu%20projeto."
+                target="_blank" rel="noopener noreferrer">Fazer diagnóstico inicial</a>
         </div>
     </header>
 
     <main id="conteudo">
-        <!-- Hero Section -->
-        <section class="hero-premium section-dark">
-            <div class="hero-shell">
-                <div class="hero-copy">
-                    <h1 aria-label="Transformamos ideias e processos em sistemas que fazem seu projeto avançar.">
-                        <span class="hero-line-muted animate-slide-up opacity-0" style="animation-delay: 0s;">Transformamos ideias e processos em</span>
-                        <span class="hero-line-strong animate-slide-up opacity-0" style="animation-delay: 0.08s;">sistemas que fazem seu projeto <span class="hero-accent hero-rotate" aria-hidden="true"><span class="hero-rotate-word is-active">avançar.</span><span class="hero-rotate-word">funcionar.</span><span class="hero-rotate-word">evoluir.</span></span></span>
-                    </h1>
-                    <p class="hero-summary animate-slide-up opacity-0" style="animation-delay: 0.24s;">
-                        Criamos agentes de IA, automações, integrações, sistemas e experiências digitais sob medida para projetos de diferentes portes e setores.
-                    </p>
-                    <div class="hero-actions animate-slide-up opacity-0" style="animation-delay: 0.32s;">
-                        <a href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20iniciar%20um%20diagn%C3%B3stico%20para%20entender%20como%20a%20Elumina%20pode%20ajudar%20no%20meu%20projeto." target="_blank" rel="noopener noreferrer"
-                            class="button-primary">
-                            Fazer diagnóstico inicial
-                            <i data-lucide="arrow-up-right" class="h-5 w-5"></i>
-                        </a>
-                        <a href="#solucoes" class="button-tertiary">
-                            Ver soluções
-                            <i data-lucide="arrow-down" class="h-4 w-4"></i>
-                        </a>
-                    </div>
-                    <p class="diagnostic-expectation animate-slide-up opacity-0" style="animation-delay: 0.4s;">
-                        Você apresenta a ideia, o desafio ou o processo atual. Nós organizamos o contexto e identificamos o melhor ponto de partida.
-                    </p>
+        <!-- Hero -->
+        <section class="hero hero-premium">
+            <canvas class="beams" aria-hidden="true"></canvas>
+            <div class="hero-inner wrap">
+                <h1 class="hero-title" data-split>Transformamos processos em sistemas que <em>funcionam</em></h1>
+                <p class="hero-sub fade-in" style="--d: 0.55s">
+                    Agentes de IA, automações, integrações e sistemas sob medida, desenhados a partir de como a sua empresa trabalha hoje.
+                </p>
+                <div class="hero-actions fade-in" style="--d: 0.7s">
+                    <a class="btn btn-primary" data-magnetic
+                        href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20iniciar%20um%20diagn%C3%B3stico%20para%20entender%20como%20a%20Elumina%20pode%20ajudar%20no%20meu%20projeto."
+                        target="_blank" rel="noopener noreferrer">
+                        Fazer diagnóstico inicial <i data-lucide="arrow-up-right"></i>
+                    </a>
+                    <a class="btn btn-ghost" href="#solucoes">Ver soluções <i data-lucide="arrow-down"></i></a>
                 </div>
-                <div class="hero-system animate-fade-in" style="animation-delay: 0.25s;" aria-label="Fluxo da informação até a ação">
-                    <div class="system-line" aria-hidden="true"><span></span></div>
-                    <div class="system-node is-source">
-                        <span>Entrada</span>
-                        <strong>Sinais</strong>
-                            <small>ideia · desafio · necessidade</small>
-                    </div>
-                    <div class="system-node">
-                        <span>Leitura</span>
-                        <strong>Contexto</strong>
-                            <small>pessoas · regras · dados</small>
-                    </div>
-                    <div class="system-node">
-                        <span>Orquestração</span>
-                        <strong>Decisão</strong>
-                            <small>arquitetura · prioridade · caminho</small>
-                    </div>
-                    <div class="system-node is-active">
-                        <span>Execução</span>
-                        <strong>Ação</strong>
-                            <small>automação · sistema · integração</small>
-                    </div>
+            </div>
+
+            <ol class="flow wrap fade-in" style="--d: 0.9s" aria-label="Da informação até a ação">
+                <li><span class="mono">01</span><strong>Sinais</strong><small>Ideia, desafio ou necessidade</small></li>
+                <li><span class="mono">02</span><strong>Contexto</strong><small>Pessoas, regras e dados</small></li>
+                <li><span class="mono">03</span><strong>Decisão</strong><small>Arquitetura e caminho</small></li>
+                <li class="is-live"><span class="mono">04</span><strong>Ação</strong><small>Automação, sistema ou integração</small></li>
+                <span class="flow-line" aria-hidden="true"><span class="flow-pulse"></span></span>
+            </ol>
+        </section>
+
+        <!-- Faixa de capacidades -->
+        <div class="marquee" aria-label="O que construímos">
+            <div class="marquee-track">
+                <ul>
+                    <li>Agentes de IA</li><li>Automação de processos</li><li>Integrações e APIs</li><li>Sistemas sob medida</li><li>Atendimento no WhatsApp</li><li>CRM e agenda</li><li>Painéis de acompanhamento</li><li>Sites e produtos digitais</li>
+                </ul>
+                <ul aria-hidden="true">
+                    <li>Agentes de IA</li><li>Automação de processos</li><li>Integrações e APIs</li><li>Sistemas sob medida</li><li>Atendimento no WhatsApp</li><li>CRM e agenda</li><li>Painéis de acompanhamento</li><li>Sites e produtos digitais</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Soluções -->
+        <section id="solucoes" class="section">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <h2>Não vendemos uma ferramenta.<br><span class="dim">Construímos o sistema certo.</span></h2>
+                    <p>Três frentes que atuam separadas ou combinadas, de acordo com o contexto, a complexidade e os objetivos de cada projeto.</p>
+                </header>
+
+                <div class="bento reveal-group">
+                    <article class="card spot card-lg reveal">
+                        <div class="card-top">
+                            <i data-lucide="bot"></i>
+                            <h3>Agentes de IA e automações</h3>
+                            <p>Soluções que interpretam informações, executam tarefas, orientam conversas e dão continuidade aos processos com regras claras.</p>
+                        </div>
+                        <div class="console" aria-hidden="true">
+                            <div class="console-head"><span></span><span></span><span></span><b class="mono">agente.atendimento</b></div>
+                            <ol class="console-log mono">
+                                <li><i>→</i> mensagem recebida no WhatsApp</li>
+                                <li><i>→</i> contexto do cliente consultado no CRM</li>
+                                <li><i>→</i> horário disponível encontrado</li>
+                                <li><i>→</i> proposta de agendamento enviada</li>
+                                <li class="is-human"><i>●</i> equipe avisada para confirmar</li>
+                            </ol>
+                        </div>
+                        <ul class="ticks">
+                            <li>Atendimento, suporte, qualificação e rotinas internas</li>
+                            <li>Automação de tarefas repetitivas e fluxos de informação</li>
+                            <li>Pessoas entram onde há análise, decisão ou relacionamento</li>
+                        </ul>
+                    </article>
+
+                    <article class="card spot reveal">
+                        <i data-lucide="code-2"></i>
+                        <h3>Sistemas e projetos sob medida</h3>
+                        <p>Aplicações que transformam uma necessidade específica em uma ferramenta útil, clara e preparada para evoluir.</p>
+                        <ul class="ticks">
+                            <li>Sistemas internos, portais e plataformas web</li>
+                            <li>Painéis para organizar informação e apoiar decisões</li>
+                        </ul>
+                    </article>
+
+                    <article class="card spot reveal">
+                        <i data-lucide="plug-zap"></i>
+                        <h3>Integrações e experiências digitais</h3>
+                        <p>Conectamos ferramentas, dados e canais, e criamos experiências digitais coerentes com cada projeto.</p>
+                        <svg class="wires" viewBox="0 0 320 90" aria-hidden="true">
+                            <path d="M10 20 C 110 20, 110 45, 160 45 S 210 70, 310 70" />
+                            <path d="M10 70 C 110 70, 110 45, 160 45 S 210 20, 310 20" />
+                            <circle cx="10" cy="20" r="4" /><circle cx="10" cy="70" r="4" />
+                            <circle class="hub" cx="160" cy="45" r="7" />
+                            <circle cx="310" cy="20" r="4" /><circle cx="310" cy="70" r="4" />
+                        </svg>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Trust Bar -->
-        <section class="capability-strip bg-surface py-10 border-b border-gray-100">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <p class="text-center text-xs font-semibold uppercase tracking-wider text-muted mb-6">Uma arquitetura que se adapta ao desafio</p>
-                <div class="reveal-group flex flex-wrap justify-center items-center gap-x-12 gap-y-4">
-                    <span class="reveal inline-flex items-center gap-2 text-gray-400 font-semibold">
-                        <i data-lucide="bot" class="w-5 h-5"></i> Agentes de IA
-                    </span>
-                    <span class="reveal inline-flex items-center gap-2 text-gray-400 font-semibold">
-                        <i data-lucide="workflow" class="w-5 h-5"></i> Automação
-                    </span>
-                    <span class="reveal inline-flex items-center gap-2 text-gray-400 font-semibold">
-                        <i data-lucide="plug-zap" class="w-5 h-5"></i> Integrações
-                    </span>
-                    <span class="reveal inline-flex items-center gap-2 text-gray-400 font-semibold">
-                        <i data-lucide="panels-top-left" class="w-5 h-5"></i> Sistemas sob medida
-                    </span>
-                </div>
-            </div>
-        </section>
+        <!-- Aplicações -->
+        <section id="aplicacoes" class="section section-alt">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <h2>Tecnologia aplicada<br><span class="dim">onde ela faz sentido</span></h2>
+                    <p>Não partimos de uma solução pronta. Entendemos a necessidade e combinamos os recursos certos para cada contexto.</p>
+                </header>
 
-        <!-- Nossas Soluções -->
-        <section id="solucoes" class="py-32 bg-surface">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- Section Header -->
-                <div class="reveal text-center mb-16">
-                    <h2 class="text-4xl md:text-5xl font-bold font-heading text-text-ink mb-6">
-                        Não vendemos uma ferramenta.<br>Construímos o sistema certo.
-                    </h2>
-                    <p class="text-lg text-muted max-w-2xl mx-auto">
-                        Três frentes que podem atuar separadas ou se combinar de acordo com o contexto, a complexidade e os objetivos de cada projeto.
-                    </p>
-                </div>
-
-                <div class="reveal-group solutions-stack">
-                    <!-- Card 1: Fábrica de Agentes de IA -->
-                    <div class="light-card solution-row rounded-2xl p-8 flex flex-col">
-                        <div class="mb-6">
-                            <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
-                                <i data-lucide="bot" class="w-7 h-7 text-primary"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold text-text-ink mb-2">Agentes de IA e automações</h3>
-                            <p class="service-label">Inteligência em ação</p>
-                            <p class="text-muted mb-6">Soluções que interpretam informações, executam tarefas, orientam conversas e dão continuidade aos processos com regras claras.</p>
-                        </div>
-
-                        <ul class="space-y-4 mb-8 flex-grow">
-                            <li class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
-                                <span class="text-muted text-sm">Agentes para atendimento, suporte, qualificação, consulta e rotinas internas.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
-                                <span class="text-muted text-sm">Automação de tarefas repetitivas, etapas operacionais e fluxos de informação.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
-                                <span class="text-muted text-sm">Participação humana nos momentos que exigem análise, decisão ou relacionamento.</span>
-                            </li>
-                        </ul>
-
-                        <a href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20conhecer%20as%20solu%C3%A7%C3%B5es%20de%20agentes%20de%20IA%20e%20automa%C3%A7%C3%B5es."
-                            target="_blank" rel="noopener noreferrer"
-                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-primary text-primary font-semibold hover:bg-primary hover:text-white transition-colors duration-300">
-                            Fazer diagnóstico inicial
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-
-                    <!-- Card 2: Engenharia de Software -->
-                    <div class="light-card solution-row rounded-2xl p-8 flex flex-col">
-                        <div class="mb-6">
-                            <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
-                                <i data-lucide="code-2" class="w-7 h-7 text-primary"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold text-text-ink mb-2">Sistemas e projetos sob medida</h3>
-                            <p class="service-label">Tecnologia para o seu contexto</p>
-                            <p class="text-muted mb-6">Aplicações criadas para transformar uma necessidade específica em uma ferramenta útil, clara e preparada para evoluir.</p>
-                        </div>
-
-                        <ul class="space-y-4 mb-8 flex-grow">
-                            <li class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
-                                <span class="text-muted text-sm">Sistemas internos, plataformas web, portais e ferramentas operacionais.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
-                                <span class="text-muted text-sm">Painéis personalizados para organizar informações e apoiar decisões.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
-                                <span class="text-muted text-sm">Projetos desenvolvidos conforme as regras e etapas reais de uso.</span>
-                            </li>
-                        </ul>
-
-                        <a href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20um%20sistema%20ou%20projeto%20sob%20medida."
-                            target="_blank" rel="noopener noreferrer"
-                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-primary text-primary font-semibold hover:bg-primary hover:text-white transition-colors duration-300">
-                            Fazer diagnóstico inicial
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-
-                    <!-- Card 3: Ecossistemas Digitais -->
-                    <div class="light-card solution-row rounded-2xl p-8 flex flex-col">
-                        <div class="mb-6">
-                            <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
-                                <i data-lucide="globe" class="w-7 h-7 text-primary"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold text-text-ink mb-2">Integrações e experiências digitais</h3>
-                            <p class="service-label">Tudo trabalhando em conjunto</p>
-                            <p class="text-muted mb-6">Conectamos ferramentas, dados e canais e criamos experiências digitais coerentes com os objetivos de cada projeto.</p>
-                        </div>
-
-                        <ul class="space-y-4 mb-8 flex-grow">
-                            <li class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
-                                <span class="text-muted text-sm">Integrações entre plataformas, bancos de dados, APIs e sistemas existentes.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
-                                <span class="text-muted text-sm">Sites institucionais, landing pages e produtos digitais responsivos.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i data-lucide="check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
-                                <span class="text-muted text-sm">Jornadas digitais pensadas para facilitar o uso e reduzir etapas desnecessárias.</span>
-                            </li>
-                        </ul>
-
-                        <a href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20integra%C3%A7%C3%B5es%20ou%20uma%20experi%C3%AAncia%20digital."
-                            target="_blank" rel="noopener noreferrer"
-                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-primary text-primary font-semibold hover:bg-primary hover:text-white transition-colors duration-300">
-                            Fazer diagnóstico inicial
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Aplicações em diferentes tipos de projeto -->
-        <section id="aplicacoes" class="verticals-section py-24 md:py-32">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="reveal section-heading">
-                    <h2 class="section-ink-title">Tecnologia aplicada<br>onde ela faz sentido.</h2>
-                    <p class="section-copy-dark">Não partimos de uma solução pronta. Entendemos a necessidade e combinamos os recursos certos para cada contexto.</p>
-                </div>
-
-                <div class="verticals-grid reveal-group">
-                    <article class="vertical-clinics reveal">
-                        <i data-lucide="message-square"></i>
+                <ol class="index-list reveal-group">
+                    <li class="reveal spot">
+                        <span class="mono">01</span>
                         <h3>Atendimento e relacionamento</h3>
                         <p>Agentes e fluxos que recebem solicitações, consultam informações e orientam cada conversa de acordo com o contexto.</p>
-                    </article>
-                    <article class="vertical-imob reveal">
-                        <i data-lucide="calendar-clock"></i>
+                        <i data-lucide="arrow-up-right"></i>
+                    </li>
+                    <li class="reveal spot">
+                        <span class="mono">02</span>
                         <h3>Processos internos</h3>
-                        <p>Automações que organizam tarefas, movimentam informações e ajudam diferentes pessoas a trabalhar no mesmo fluxo.</p>
-                    </article>
-                    <article class="vertical-pet reveal">
-                        <i data-lucide="file-pen-line"></i>
+                        <p>Automações que organizam tarefas, movimentam informações e ajudam pessoas diferentes a trabalhar no mesmo fluxo.</p>
+                        <i data-lucide="arrow-up-right"></i>
+                    </li>
+                    <li class="reveal spot">
+                        <span class="mono">03</span>
                         <h3>Dados e integrações</h3>
                         <p>Conexões que eliminam ilhas de informação e mantêm ferramentas, registros e etapas trabalhando em conjunto.</p>
-                    </article>
-                    <article class="vertical-beauty reveal">
-                        <i data-lucide="shield-alert"></i>
+                        <i data-lucide="arrow-up-right"></i>
+                    </li>
+                    <li class="reveal spot">
+                        <span class="mono">04</span>
                         <h3>Produtos digitais</h3>
-                        <p>Sistemas, portais, sites e experiências digitais construídos para uma necessidade, público ou modelo de negócio específico.</p>
-                    </article>
-                </div>
+                        <p>Sistemas, portais, sites e experiências construídos para uma necessidade, público ou modelo de negócio específico.</p>
+                        <i data-lucide="arrow-up-right"></i>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <!-- Exemplo representativo do mapa inicial -->
-        <section id="resultados" class="measurement-section py-24 md:py-32">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="reveal section-heading">
-                    <span class="project-map-eyebrow">Exemplo ilustrativo</span>
-                    <h2 class="section-ink-title">Um projeto possível,<br>antes de virar ferramenta.</h2>
-                    <p class="section-copy-dark">A arquitetura muda conforme cada projeto. Este mapa mostra como desafio, pessoas, regras e dados podem se transformar em uma operação mais coordenada.</p>
-                </div>
+        <!-- Exemplo ilustrativo -->
+        <section id="exemplo" class="section stages" data-progress>
+            <div class="wrap stages-grid">
+                <header class="stages-head">
+                    <span class="tag">Exemplo ilustrativo</span>
+                    <h2>Um projeto possível,<br><span class="dim">antes de virar ferramenta</span></h2>
+                    <p>A arquitetura muda em cada projeto. Este mapa mostra como desafio, pessoas, regras e dados viram uma operação mais coordenada.</p>
+                </header>
 
-                <div class="project-map reveal" aria-label="Exemplo ilustrativo de arquitetura de projeto">
-                    <div class="project-map-input">
-                        <span class="project-map-label">Situação</span>
-                        <h3>Solicitações chegam por canais diferentes e exigem trabalho manual.</h3>
+                <div class="stages-track">
+                    <span class="stages-line" aria-hidden="true"><span></span></span>
+                    <article class="stage">
+                        <span class="stage-dot" aria-hidden="true"></span>
+                        <span class="tag">Situação</span>
+                        <h3>Solicitações chegam por canais diferentes e exigem trabalho manual</h3>
                         <p>Mensagens, planilhas, regras e pessoas entram no fluxo em momentos distintos.</p>
-                    </div>
-                    <div class="project-map-bridge" aria-hidden="true"><span></span></div>
-                    <div class="project-map-core">
-                        <span class="project-map-label">Leitura do contexto</span>
-                        <div class="project-map-signals">
-                            <span><i data-lucide="users-round"></i>Pessoas</span>
-                            <span><i data-lucide="list-checks"></i>Regras</span>
-                            <span><i data-lucide="database"></i>Dados</span>
-                        </div>
-                        <p>Antes de escolher tecnologia, organizamos o que precisa acontecer e onde a decisão humana continua necessária.</p>
-                    </div>
-                    <div class="project-map-outputs">
-                        <span class="project-map-label">Sistema possível</span>
-                        <article><i data-lucide="bot"></i><span>Agente recebe e orienta o contexto.</span></article>
-                        <article><i data-lucide="workflow"></i><span>Automação movimenta a informação certa.</span></article>
-                        <article><i data-lucide="layout-dashboard"></i><span>Pessoas acompanham e decidem quando importa.</span></article>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Posicionamento -->
-        <section id="sobre" class="about-section py-24 md:py-32">
-            <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8">
-                <div class="about-system reveal" aria-label="Camadas de uma solução Elumina">
-                    <div><span>01</span><strong>Processo</strong><small>o que precisa acontecer</small></div>
-                    <div><span>02</span><strong>Contexto</strong><small>regras, dados e pessoas</small></div>
-                    <div><span>03</span><strong>Arquitetura</strong><small>IA, automação e software</small></div>
-                    <div><span>04</span><strong>Operação</strong><small>uso, acompanhamento e evolução</small></div>
-                </div>
-                <div class="about-copy reveal">
-                    <h2 class="section-ink-title">O projeto vem primeiro. A tecnologia vem depois.</h2>
-                    <p class="section-copy-dark">A Elumina combina estratégia, engenharia e inteligência artificial para transformar desafios e ideias em soluções que funcionam no contexto real.</p>
-                    <ul>
-                        <li><i data-lucide="scan-search"></i><span>O contexto vem antes da construção: entendemos objetivos, regras, pessoas e limitações antes de definir o caminho técnico.</span></li>
-                        <li><i data-lucide="workflow"></i><span>Cada solução é desenhada para se conectar ao que já existe e evitar novas ilhas de informação.</span></li>
-                        <li><i data-lucide="users-round"></i><span>Pessoas continuam no controle das decisões importantes, enquanto a tecnologia simplifica o trabalho ao redor.</span></li>
-                    </ul>
+                    </article>
+                    <article class="stage">
+                        <span class="stage-dot" aria-hidden="true"></span>
+                        <span class="tag">Leitura do contexto</span>
+                        <h3>Antes de escolher tecnologia, organizamos o que precisa acontecer</h3>
+                        <div class="chips"><span><i data-lucide="users-round"></i>Pessoas</span><span><i data-lucide="list-checks"></i>Regras</span><span><i data-lucide="database"></i>Dados</span></div>
+                    </article>
+                    <article class="stage">
+                        <span class="stage-dot" aria-hidden="true"></span>
+                        <span class="tag">Sistema possível</span>
+                        <h3>Cada parte faz o que faz melhor</h3>
+                        <ul class="ticks">
+                            <li>Agente recebe e orienta o contexto</li>
+                            <li>Automação movimenta a informação certa</li>
+                            <li>Pessoas acompanham e decidem quando importa</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Diagnóstico -->
-        <section id="metodo" class="diagnostic-section py-24 md:py-32">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="reveal section-heading">
-                    <h2>Da primeira conversa à solução em uso.</h2>
+        <!-- Posicionamento: texto que acende com a rolagem -->
+        <section id="sobre" class="section manifesto">
+            <div class="wrap">
+                <span class="tag reveal">O projeto vem primeiro. A tecnologia vem depois.</span>
+                <p class="scrub" data-scrub>A Elumina combina estratégia, engenharia e inteligência artificial para transformar desafios em soluções que funcionam no contexto real. Entendemos objetivos, regras e pessoas antes de definir o caminho técnico, conectamos o que já existe e deixamos as decisões importantes com quem deve tomá-las.</p>
+            </div>
+        </section>
+
+        <!-- Método -->
+        <section id="metodo" class="section method" data-progress>
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <h2>Da primeira conversa<br><span class="dim">à solução em uso</span></h2>
                     <p>Quatro etapas objetivas para transformar uma necessidade em uma construção viável, testável e preparada para evoluir.</p>
-                </div>
+                </header>
+                <div class="method-bar" aria-hidden="true"><span></span></div>
+                <ol class="method-steps">
+                    <li><span class="big-num">01</span><h3>Diagnóstico</h3><p>Entendemos a ideia, o desafio, as pessoas envolvidas e o que precisa mudar para o projeto gerar valor.</p></li>
+                    <li><span class="big-num">02</span><h3>Arquitetura</h3><p>Definimos a estrutura da solução, as integrações e as responsabilidades da tecnologia e das pessoas.</p></li>
+                    <li><span class="big-num">03</span><h3>Implementação</h3><p>Construímos por etapas e testamos com situações reais para validar clareza, estabilidade e uso.</p></li>
+                    <li><span class="big-num">04</span><h3>Evolução</h3><p>Acompanhamos o uso e ajustamos fluxos, regras e recursos conforme o projeto amadurece.</p></li>
+                </ol>
+            </div>
+        </section>
 
-                <!-- Circuito do método: desenhado pela rolagem (ver initMethodTrace no script.js).
-                     Decorativo — os quatro passos estão descritos nos cards abaixo. -->
-                <div class="method-circuit" aria-hidden="true">
-                    <svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMid meet">
-                        <!-- Os nós caem sobre o centro de cada card: em 4 colunas de 1200,
-                             os centros são 150, 450, 750 e 1050. -->
-                        <path class="method-trace"
-                            d="M 30 108 L 150 108 L 300 108 L 360 42 L 450 42 L 600 42 L 660 108 L 750 108 L 900 108 L 960 42 L 1050 42 L 1170 42" />
-                        <g class="method-node" data-step>
-                            <circle cx="150" cy="108" r="9" />
-                            <text x="150" y="141">01</text>
-                        </g>
-                        <g class="method-node" data-step>
-                            <circle cx="450" cy="42" r="9" />
-                            <text x="450" y="19">02</text>
-                        </g>
-                        <g class="method-node" data-step>
-                            <circle cx="750" cy="108" r="9" />
-                            <text x="750" y="141">03</text>
-                        </g>
-                        <g class="method-node" data-step>
-                            <circle cx="1050" cy="42" r="9" />
-                            <text x="1050" y="19">04</text>
-                        </g>
-                    </svg>
-                </div>
+        <!-- Blog -->
+        <section id="blog" class="section section-alt">
+            <div class="wrap">
+                <header class="section-head section-head-row reveal">
+                    <h2>Ideias para projetos<br><span class="dim">mais inteligentes</span></h2>
+                    <a class="btn btn-ghost" href="blog.html">Ver todos os artigos <i data-lucide="arrow-right"></i></a>
+                </header>
+                <div id="home-blog-grid" class="blog-grid"></div>
+            </div>
+        </section>
 
-                <div class="diagnostic-grid reveal-group">
-                    <article>
-                        <i data-lucide="clipboard-list"></i>
-                        <h3>Diagnóstico</h3>
-                        <p>Entendemos a ideia, o desafio, as pessoas envolvidas e o que precisa mudar para o projeto gerar valor.</p>
-                    </article>
-                    <article>
-                        <i data-lucide="scan-search"></i>
-                        <h3>Arquitetura</h3>
-                        <p>Definimos a estrutura da solução, as integrações necessárias e as responsabilidades da tecnologia e das pessoas.</p>
-                    </article>
-                    <article>
-                        <i data-lucide="file-check-2"></i>
-                        <h3>Implementação</h3>
-                        <p>Construímos por etapas e testamos com situações reais para validar clareza, estabilidade e aderência ao uso.</p>
-                    </article>
-                    <article>
-                        <i data-lucide="activity"></i>
-                        <h3>Evolução</h3>
-                        <p>Acompanhamos o uso e ajustamos fluxos, regras e recursos conforme o projeto amadurece e novas necessidades surgem.</p>
-                    </article>
+        <!-- FAQ -->
+        <section id="faq" class="section">
+            <div class="wrap faq-grid">
+                <header class="section-head reveal">
+                    <h2>Antes de começar</h2>
+                    <p>As dúvidas que mais aparecem na primeira conversa.</p>
+                </header>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-button"><span>Vocês trabalham com qualquer segmento ou tipo de projeto?</span><i data-lucide="plus" class="faq-icon"></i></button>
+                        <div class="faq-answer hidden"><p>Sim. Não limitamos o trabalho a um nicho. Avaliamos projetos de diferentes setores, portes e níveis de complexidade. O importante é existir uma necessidade clara que possa ser resolvida com automação, inteligência artificial, software, integração ou uma experiência digital bem construída.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-button"><span>Quanto tempo demora a implementação?</span><i data-lucide="plus" class="faq-icon"></i></button>
+                        <div class="faq-answer hidden"><p>Depende do escopo, da complexidade e das integrações envolvidas. Um fluxo pontual pode exigir menos etapas do que um sistema completo. O diagnóstico inicial organiza as prioridades e define um caminho realista antes da implementação.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-button"><span>Preciso saber programar?</span><i data-lucide="plus" class="faq-icon"></i></button>
+                        <div class="faq-answer hidden"><p>Não. A Elumina cuida da estratégia técnica, da arquitetura e da implementação. Quando alguma configuração fica com a sua equipe, ela é desenhada para ser clara e vem acompanhada de orientação.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-button"><span>Vocês fazem apenas automações e agentes de IA?</span><i data-lucide="plus" class="faq-icon"></i></button>
+                        <div class="faq-answer hidden"><p>Não. Também desenvolvemos sistemas sob medida, painéis, aplicações web, integrações, sites, landing pages e produtos digitais. A tecnologia é escolhida pelo que cada projeto precisa, não a partir de um pacote pronto.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-button"><span>Funciona com o meu WhatsApp atual?</span><i data-lucide="plus" class="faq-icon"></i></button>
+                        <div class="faq-answer hidden"><p>Em muitos projetos, sim. Avaliamos o número utilizado, a estrutura disponível e a forma adequada de integração, para preservar a continuidade do canal sempre que for tecnicamente possível.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-button"><span>Integra com o sistema que a empresa já usa?</span><i data-lucide="plus" class="faq-icon"></i></button>
+                        <div class="faq-answer hidden"><p>Depende do que cada plataforma oferece. Alguns sistemas têm integração direta; outros exigem APIs, conectores ou uma ponte personalizada. Essa viabilidade é analisada antes de definirmos o escopo.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-button"><span>Como o sucesso do projeto é acompanhado?</span><i data-lucide="plus" class="faq-icon"></i></button>
+                        <div class="faq-answer hidden"><p>Antes de construir, definimos o que precisa melhorar e como isso será observado. Os critérios mudam conforme o projeto e podem envolver tempo, volume, qualidade, redução de etapas manuais, estabilidade ou adoção pela equipe.</p></div>
+                    </div>
                 </div>
             </div>
         </section>
 
-
-        <!-- Blog Section -->
-        <section id="blog" class="py-24 bg-surface">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="reveal text-3xl font-bold font-heading text-text-ink mb-12 text-center">Ideias para projetos mais inteligentes.</h2>
-
-                <div id="home-blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Posts will be loaded dynamically by script.js -->
-                </div>
-
-                <div class="mt-12 text-center">
-                    <a href="blog.html"
-                        class="inline-flex items-center gap-2 px-8 py-3 rounded-full border border-gray-200 hover:bg-surface-alt text-text-ink font-semibold transition-colors group">
-                        Ver todos os artigos
-                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ Section -->
-        <section id="faq" class="faq-section py-24 bg-surface-alt">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="reveal text-3xl font-bold font-heading text-text-ink mb-12 text-center">Antes de começar.</h2>
-                <div class="reveal-group space-y-4">
-                    <!-- FAQ Item 1 -->
-                    <div class="reveal border border-gray-200 rounded-xl overflow-hidden faq-item bg-surface">
-                        <button
-                            class="faq-button w-full flex justify-between items-center p-6 hover:bg-surface-alt transition-colors text-left">
-                            <span class="font-bold text-text-ink text-lg">Vocês trabalham com qualquer segmento ou tipo de projeto?</span>
-                            <i data-lucide="plus"
-                                class="faq-icon w-5 h-5 text-muted transition-transform duration-300"></i>
-                        </button>
-                        <div class="faq-answer hidden bg-surface-alt">
-                            <div class="p-6 text-muted leading-relaxed border-t border-gray-200">
-                                Sim. Não limitamos o trabalho a um nicho específico. Avaliamos projetos de diferentes
-                                setores, portes e níveis de complexidade. O mais importante é existir uma necessidade
-                                clara que possa ser resolvida com automação, inteligência artificial, software,
-                                integração ou uma experiência digital bem construída.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FAQ Item 2 -->
-                    <div class="reveal border border-gray-200 rounded-xl overflow-hidden faq-item bg-surface">
-                        <button
-                            class="faq-button w-full flex justify-between items-center p-6 hover:bg-surface-alt transition-colors text-left">
-                            <span class="font-bold text-text-ink text-lg">Quanto tempo demora a implementação?</span>
-                            <i data-lucide="plus"
-                                class="faq-icon w-5 h-5 text-muted transition-transform duration-300"></i>
-                        </button>
-                        <div class="faq-answer hidden bg-surface-alt">
-                            <div class="p-6 text-muted leading-relaxed border-t border-gray-200">
-                                Depende do escopo, da complexidade e das integrações envolvidas. Um fluxo pontual pode
-                                exigir menos etapas do que um sistema completo. O diagnóstico inicial organiza as
-                                prioridades e define um caminho realista antes da implementação.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FAQ Item 3 -->
-                    <div class="reveal border border-gray-200 rounded-xl overflow-hidden faq-item bg-surface">
-                        <button
-                            class="faq-button w-full flex justify-between items-center p-6 hover:bg-surface-alt transition-colors text-left">
-                            <span class="font-bold text-text-ink text-lg">Preciso saber programar?</span>
-                            <i data-lucide="plus"
-                                class="faq-icon w-5 h-5 text-muted transition-transform duration-300"></i>
-                        </button>
-                        <div class="faq-answer hidden bg-surface-alt">
-                            <div class="p-6 text-muted leading-relaxed border-t border-gray-200">
-                                Não. A Elumina cuida da estratégia técnica, da arquitetura e da implementação. Quando
-                                alguma configuração fica sob responsabilidade da sua equipe, ela é desenhada para ser
-                                clara e acompanhada de orientação.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FAQ Item 4 -->
-                    <div class="reveal border border-gray-200 rounded-xl overflow-hidden faq-item bg-surface">
-                        <button
-                            class="faq-button w-full flex justify-between items-center p-6 hover:bg-surface-alt transition-colors text-left">
-                            <span class="font-bold text-text-ink text-lg">Vocês fazem apenas automações e agentes de IA?</span>
-                            <i data-lucide="plus"
-                                class="faq-icon w-5 h-5 text-muted transition-transform duration-300"></i>
-                        </button>
-                        <div class="faq-answer hidden bg-surface-alt">
-                            <div class="p-6 text-muted leading-relaxed border-t border-gray-200">
-                                Não. Também desenvolvemos sistemas sob medida, painéis, aplicações web, integrações,
-                                sites, landing pages e produtos digitais. A tecnologia é escolhida de acordo com o que
-                                cada projeto precisa, e não a partir de um pacote pronto.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FAQ Item 5 -->
-                    <div class="reveal border border-gray-200 rounded-xl overflow-hidden faq-item bg-surface">
-                        <button
-                            class="faq-button w-full flex justify-between items-center p-6 hover:bg-surface-alt transition-colors text-left">
-                            <span class="font-bold text-text-ink text-lg">Funciona com o meu WhatsApp atual?</span>
-                            <i data-lucide="plus"
-                                class="faq-icon w-5 h-5 text-muted transition-transform duration-300"></i>
-                        </button>
-                        <div class="faq-answer hidden bg-surface-alt">
-                            <div class="p-6 text-muted leading-relaxed border-t border-gray-200">
-                                Em muitos projetos, sim. Avaliamos o número utilizado, a estrutura disponível e a
-                                forma adequada de integração. O objetivo é preservar a continuidade do canal sempre
-                                que isso for tecnicamente possível e fizer sentido para o projeto.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FAQ Item 6 -->
-                    <div class="reveal border border-gray-200 rounded-xl overflow-hidden faq-item bg-surface">
-                        <button
-                            class="faq-button w-full flex justify-between items-center p-6 hover:bg-surface-alt transition-colors text-left">
-                            <span class="font-bold text-text-ink text-lg">Integra com o sistema que a empresa já usa?</span>
-                            <i data-lucide="plus"
-                                class="faq-icon w-5 h-5 text-muted transition-transform duration-300"></i>
-                        </button>
-                        <div class="faq-answer hidden bg-surface-alt">
-                            <div class="p-6 text-muted leading-relaxed border-t border-gray-200">
-                                Depende das possibilidades oferecidas por cada plataforma. Alguns sistemas possuem
-                                integração direta; outros exigem APIs, conectores ou uma ponte personalizada. Essa
-                                viabilidade é analisada antes de definirmos o escopo.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FAQ Item 7 -->
-                    <div class="reveal border border-gray-200 rounded-xl overflow-hidden faq-item bg-surface">
-                        <button
-                            class="faq-button w-full flex justify-between items-center p-6 hover:bg-surface-alt transition-colors text-left">
-                            <span class="font-bold text-text-ink text-lg">Como o sucesso do projeto é acompanhado?</span>
-                            <i data-lucide="plus"
-                                class="faq-icon w-5 h-5 text-muted transition-transform duration-300"></i>
-                        </button>
-                        <div class="faq-answer hidden bg-surface-alt">
-                            <div class="p-6 text-muted leading-relaxed border-t border-gray-200">
-                                Antes de construir, definimos o que precisa melhorar e como isso poderá ser observado.
-                                Os critérios mudam conforme o projeto e podem envolver tempo, volume, qualidade,
-                                redução de etapas manuais, estabilidade ou adoção pela equipe.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Final CTA Section -->
-        <section class="final-cta py-24 md:py-32">
-            <div class="reveal mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <!-- CTA final -->
+        <section class="final">
+            <canvas class="beams beams-soft" aria-hidden="true"></canvas>
+            <div class="wrap final-inner reveal">
                 <h2>Qual ideia ou desafio você quer transformar em solução?</h2>
-                <p>Conte o que você pretende criar, melhorar ou conectar. O diagnóstico organiza o contexto para nossa conversa e identifica um ponto de partida possível.</p>
-                <a href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20iniciar%20um%20diagn%C3%B3stico%20para%20entender%20como%20a%20Elumina%20pode%20ajudar%20no%20meu%20projeto."
-                    target="_blank" rel="noopener noreferrer" class="button-primary">
-                    Fazer diagnóstico inicial
-                    <i data-lucide="arrow-up-right"></i>
+                <p>Conte o que você pretende criar, melhorar ou conectar. O diagnóstico organiza o contexto e identifica um ponto de partida possível.</p>
+                <a class="btn btn-primary btn-lg" data-magnetic
+                    href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20iniciar%20um%20diagn%C3%B3stico%20para%20entender%20como%20a%20Elumina%20pode%20ajudar%20no%20meu%20projeto."
+                    target="_blank" rel="noopener noreferrer">
+                    Fazer diagnóstico inicial <i data-lucide="arrow-up-right"></i>
                 </a>
             </div>
         </section>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-[#0B0B12] border-t border-white/5 pt-16 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
-                <div class="flex items-center gap-2">
-                    <img src="assets/logo.png?v=2" alt="Elumina IA" width="900" height="266" class="h-12 w-auto object-contain bg-transparent">
-                </div>
-
-                <div class="flex gap-6 items-center">
-                    <a href="https://www.instagram.com/eluminaia/" target="_blank"
-                        class="text-gray-500 hover:text-white transition-colors" title="Instagram" aria-label="Instagram da Elumina IA">
-                        <i data-lucide="camera" class="w-6 h-6"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/company/elumina-ia/" target="_blank"
-                        class="text-gray-500 hover:text-white transition-colors" title="LinkedIn" aria-label="LinkedIn da Elumina IA">
-                        <i data-lucide="briefcase-business" class="w-6 h-6"></i>
-                    </a>
-                    <a href="https://wa.me/558181587312" target="_blank"
-                        class="text-gray-500 hover:text-white transition-colors" title="WhatsApp" aria-label="WhatsApp da Elumina IA">
-                        <i data-lucide="phone" class="w-6 h-6"></i>
-                    </a>
-                    <a href="mailto:contato@eluminaia.com"
-                        class="text-gray-500 hover:text-primary transition-colors flex items-center gap-2 group"
-                        title="E-mail">
-                        <i data-lucide="mail" class="w-6 h-6 group-hover:text-primary transition-colors"></i>
-                        <span class="hidden md:inline text-sm font-medium">contato@eluminaia.com</span>
-                    </a>
-                </div>
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <img src="assets/logo.png?v=2" alt="Elumina IA" width="900" height="266" class="footer-logo">
+            <div class="footer-links">
+                <a href="https://www.instagram.com/eluminaia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.linkedin.com/company/elumina-ia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://wa.me/558181587312" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="mailto:contato@eluminaia.com">contato@eluminaia.com</a>
             </div>
-
-            <div
-                class="border-t border-white/5 pt-8 text-center md:text-left flex flex-col md:flex-row justify-between text-sm text-gray-600">
-                <p>&copy; 2026 Elumina IA. Todos os direitos reservados.</p>
-                <div class="flex gap-6 mt-4 md:mt-0 justify-center">
-                    <button onclick="openModal('modal-privacy')"
-                        class="hover:text-gray-400 transition-colors">Privacidade</button>
-                    <button onclick="openModal('modal-terms')"
-                        class="hover:text-gray-400 transition-colors">Termos</button>
-                    <button onclick="openCookiePreferences()"
-                        class="hover:text-gray-400 transition-colors">Cookies</button>
-                </div>
+        </div>
+        <div class="wrap footer-base">
+            <p>&copy; 2026 Elumina IA</p>
+            <div>
+                <button onclick="openModal('modal-privacy')">Privacidade</button>
+                <button onclick="openModal('modal-terms')">Termos</button>
+                <button onclick="openCookiePreferences()">Cookies</button>
             </div>
         </div>
     </footer>
@@ -747,7 +379,7 @@
         class="fixed inset-0 z-[60] flex items-center justify-center bg-[#0B0B12]/90 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
         role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title" aria-hidden="true" tabindex="-1">
         <div
-            class="bg-[#0B0B12] border border-primary rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col shadow-[0_0_30px_rgba(0,82,255,0.15)] transform scale-95 transition-transform duration-300 m-4">
+            class="modal-box rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col  transform scale-95 transition-transform duration-300 m-4">
             <!-- Header -->
             <div class="flex justify-between items-center p-6 border-b border-white/10">
                 <h3 id="modal-privacy-title" class="text-xl font-bold text-white">Política de Privacidade</h3>
@@ -837,7 +469,7 @@
         class="fixed inset-0 z-[60] flex items-center justify-center bg-[#0B0B12]/90 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
         role="dialog" aria-modal="true" aria-labelledby="modal-terms-title" aria-hidden="true" tabindex="-1">
         <div
-            class="bg-[#0B0B12] border border-primary rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col shadow-[0_0_30px_rgba(0,82,255,0.15)] transform scale-95 transition-transform duration-300 m-4">
+            class="modal-box rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col  transform scale-95 transition-transform duration-300 m-4">
             <!-- Header -->
             <div class="flex justify-between items-center p-6 border-b border-white/10">
                 <h3 id="modal-terms-title" class="text-xl font-bold text-white">Termos de Uso</h3>
@@ -907,10 +539,8 @@
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="hero-silk.js?v=20260817-generico"></script>
-    <script src="script.js?v=20260909-motion-cta-v3"></script>
+    <script src="script.js?v=20261201-home"></script>
+    <script src="home.js?v=20261201"></script>
 </body>
-
 
 </html>
