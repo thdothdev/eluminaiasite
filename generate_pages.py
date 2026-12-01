@@ -268,7 +268,9 @@ PAGES = [
 ]
 
 NOT_FOUND = head('Página não encontrada | Elumina IA', 'Esta página não existe ou mudou de endereço.', '404.html',
-                 robots='    <meta name="robots" content="noindex">\n') + f'''
+                 # <base href="/">: a 404 é servida em qualquer caminho (ex.: /pasta/x), e sem
+                 # ela os caminhos relativos de CSS, JS e imagens apontariam para /pasta/.
+                 robots='    <base href="/">\n    <meta name="robots" content="noindex">\n') + f'''
     <main id="conteudo">
         <section class="page-hero page-404">
             <canvas class="beams" aria-hidden="true"></canvas>
