@@ -1125,3 +1125,58 @@ body:has(.cookie-banner) .wa-float { opacity: 0; pointer-events: none; }
 
 .other-services { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); width: 100%; }
 .other-services .mono { margin-right: 8px; color: var(--muted); }
+
+/* ══ Símbolo da marca girando ═══════════════════════════════════════════ */
+.hero-inner { display: grid; gap: 20px; align-items: center; }
+.hero-symbol {
+    position: relative;
+    display: grid;
+    width: min(32vw, 124px);
+    order: -1;
+    margin: 0;
+    place-items: center;
+}
+.hero-symbol img,
+.hero-symbol canvas {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 252 / 440;
+}
+.symbol-poster { transition: opacity 0.3s ease; }
+.symbol-glow {
+    position: absolute;
+    bottom: -6%;
+    left: 50%;
+    width: 120%;
+    height: 14%;
+    margin-left: -60%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(79, 112, 255, 0.55), rgba(79, 112, 255, 0.12) 60%, transparent);
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+@media (min-width: 960px) {
+    .hero-inner { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 48px; }
+    .hero-title { font-size: clamp(3.25rem, 6.2vw, 6.25rem); }
+    .hero-symbol { order: 0; width: min(100%, 300px); justify-self: center; }
+}
+
+/* logo do menu: o 8 vira uma faixa de 90 quadros (assets/motion/marca-pequena.webp);
+   o resto do logo segue sendo o logo.png, recortado para esconder o 8 parado */
+.nav-logo { position: relative; display: inline-block; line-height: 0; flex-shrink: 0; }
+.nav-logo::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 17%;
+    background: url("assets/motion/marca-pequena.webp?v=1") 0 50% / 9000% 100% no-repeat;
+}
+.nav-logo img { clip-path: inset(0 0 0 17%); }
+.nav-logo.is-turning::before { animation: brand-turn 2.4s steps(90, jump-none) 1; }
+@keyframes brand-turn { to { background-position-x: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-logo.is-turning::before { animation: none; }
+}

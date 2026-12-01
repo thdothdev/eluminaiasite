@@ -14,6 +14,8 @@
         if (!ctx) return;
         const host = canvas.parentElement;
         const soft = canvas.classList.contains('beams-soft');
+        // ponto horizontal (0 a 1) onde os fios se juntam; no hero da home fica atrás do símbolo
+        const focus = parseFloat(canvas.dataset.focus) || 0.62;
         const LINES = soft ? 18 : 30;
         let w = 0, h = 0, dpr = 1, raf = 0, visible = true, t = Math.random() * 100;
         const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
@@ -46,7 +48,7 @@
                 for (let x = -20; x <= w + 20; x += step) {
                     const u = x / w;
                     // os fios se juntam no meio e abrem nas pontas
-                    const env = 0.18 + 0.82 * Math.pow(Math.abs(u - 0.62) * 1.6, 1.2);
+                    const env = 0.18 + 0.82 * Math.pow(Math.abs(u - focus) * 1.6, 1.2);
                     let y = cy + k * spread * env
                         + Math.sin(u * 5.2 + t * 0.6 + i * 0.18) * 26
                         + Math.sin(u * 11.0 - t * 0.9 + i * 0.07) * 9;
@@ -251,9 +253,75 @@
         update();
     }
 
+
+    /* ── Símbolo 3D girando no hero ──
+       90 quadros em 6 folhas de 5x3 (252x440 cada). Até as folhas carregarem, e
+       com movimento reduzido, fica a imagem parada (simbolo.webp). */
+    function initSymbol() {
+        const fig = document.querySelector('[data-symbol]');
+        if (!fig) return;
+        const poster = fig.querySelector('.symbol-poster');
+        const canvas = fig.querySelector('.symbol-frames');
+        const glow = fig.querySelector('.symbol-glow');
+        const ctx = canvas.getContext('2d');
+        if (!ctx || reduce) return;
+
+        const FRAMES = 90, PER_SHEET = 15, COLS = 5, W = 252, H = 440, TURN_MS = 6000;
+        let sheets = null, loading = false, visible = false, raf = 0, last = -1, prev, elapsed = 0;
+
+        function draw(time) {
+            if (prev !== undefined) elapsed += time - prev;
+            prev = time;
+            const i = Math.floor((elapsed % TURN_MS) * FRAMES / TURN_MS);
+            if (i !== last) {
+                last = i;
+                const tile = i % PER_SHEET;
+                ctx.clearRect(0, 0, W, H);
+                ctx.drawImage(sheets[Math.floor(i / PER_SHEET)], (tile % COLS) * W, Math.floor(tile / COLS) * H, W, H, 0, 0, W, H);
+                // o brilho embaixo encolhe quando o símbolo fica de perfil
+                glow.style.transform = `scaleX(${(0.5 + 0.5 * Math.abs(Math.cos(i * Math.PI / 45))).toFixed(3)})`;
+                if (canvas.hidden) { canvas.hidden = false; poster.style.opacity = '0'; }
+            }
+            raf = requestAnimationFrame(draw);
+        }
+
+        function sync() {
+            cancelAnimationFrame(raf);
+            raf = 0;
+            prev = undefined;
+            if (!visible || document.hidden) return;
+            if (sheets) { raf = requestAnimationFrame(draw); return; }
+            if (loading) return;
+            loading = true;
+            Promise.all(Array.from({ length: FRAMES / PER_SHEET }, (_, k) => {
+                const img = new Image();
+                img.src = `assets/motion/volta-${k}.webp`;
+                return img.decode().then(() => img);
+            })).then(imgs => { sheets = imgs; sync(); }).catch(() => { loading = false; });
+        }
+
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(fig);
+        document.addEventListener('visibilitychange', sync);
+    }
+
+    /* ── Logo do menu: o 8 dá uma volta ao abrir a página e quando o mouse passa ── */
+    function initBrandTurn() {
+        const logo = document.querySelector('.nav-logo');
+        if (!logo || reduce) return;
+        const turn = () => {
+            if (logo.classList.contains('is-turning')) return;
+            logo.classList.add('is-turning');
+        };
+        logo.addEventListener('animationend', () => logo.classList.remove('is-turning'));
+        logo.addEventListener('pointerenter', turn);
+        setTimeout(turn, 600);
+    }
+
     function init() {
         blogMeta();
         readProgress();
+        initSymbol();
+        initBrandTurn();
         document.querySelectorAll('canvas.beams').forEach(beams);
         document.querySelectorAll('[data-split]').forEach(splitWords);
         spotlights();
