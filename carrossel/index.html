@@ -337,6 +337,17 @@
 
         .slide.capa .simbolo svg { width: 300px; height: 300px; }
 
+        .arte {
+            display: block;
+            width: 100%;
+            height: 355px;
+            margin: 24px auto 0;
+            object-fit: cover;
+            object-position: center bottom;
+        }
+
+        .arte-fecho { height: 410px; object-fit: contain; }
+
         /* rótulo invertido: sobre a lavagem azul, pílula cobalta some */
         .slide.capa .sobretitulo {
             background: var(--paper);
@@ -1492,6 +1503,169 @@
             font-size: 24px;
         }
 
+        /* Aprovações: os cartões ilustram uma fila, uma regra e dois caminhos. */
+        .slide[data-deck="aprovacoesParadas"] { --aprovacao: var(--cobalt); }
+
+        .slide[data-deck="aprovacoesParadas"]:is([data-slide="2"], [data-slide="3"], [data-slide="4"], [data-slide="5"], [data-slide="6"], [data-slide="7"]) .moldura.cantos {
+            height: 0;
+            border: 0;
+            border-top: 5px solid var(--aprovacao);
+        }
+
+        .slide[data-deck="aprovacoesParadas"]:is([data-slide="2"], [data-slide="3"], [data-slide="4"], [data-slide="5"], [data-slide="6"], [data-slide="7"]) .sobretitulo {
+            padding: 0 0 10px;
+            border-bottom: 4px solid var(--aprovacao);
+            border-radius: 0;
+            background: none;
+            color: #3047b6;
+        }
+
+        .slide[data-deck="aprovacoesParadas"]:is([data-slide="3"], [data-slide="5"]) .sobretitulo { color: #aec0ff; }
+
+        .slide[data-deck="aprovacoesParadas"]:is([data-slide="2"], [data-slide="3"], [data-slide="4"], [data-slide="5"], [data-slide="6"], [data-slide="7"]) .titulo {
+            font-size: 84px;
+            font-weight: 650;
+            letter-spacing: -0.04em;
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="2"] { background: #edf0f6; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="2"] .miolo {
+            margin: auto 16px auto 0;
+            padding: 44px;
+            border: 8px solid var(--aprovacao);
+            border-radius: 4px 42px 4px 42px;
+            background: #101b34;
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="2"] .texto-corrido { color: #eef2fb; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="2"] .chat .deles { background: #fff; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="2"] .chat .nosso { background: var(--aprovacao); color: #fff; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="3"] { background: #101b34; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="3"] .pilha { counter-reset: fila; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="3"] .pilha div {
+            width: 100%;
+            padding: 28px 30px;
+            border: 1px solid #53617b;
+            border-left: 7px solid var(--aprovacao);
+            border-radius: 4px;
+            background: #1b2a47;
+            color: #f3f6fb;
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="3"] .pilha div::before {
+            counter-increment: fila;
+            content: "0" counter(fila);
+            margin-right: 16px;
+            color: #aec0ff;
+            font: 600 22px var(--mono);
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="3"] .pilha div:last-child { background: var(--aprovacao); color: #fff; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="3"] .pilha div:last-child::before { color: #fff; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="3"] .apoio { color: #d4ddec; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="4"] { background: var(--paper); }
+        .slide[data-deck="aprovacoesParadas"][data-slide="4"] .confronto { gap: 0; margin-top: 56px; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="4"] .confronto > div {
+            min-height: 300px;
+            padding: 56px 30px 30px;
+            border: 0;
+            border-radius: 0;
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="4"] .confronto .ruim { background: var(--paper-blue); }
+        .slide[data-deck="aprovacoesParadas"][data-slide="4"] .confronto .bom { background: #101b34; color: #f3f6fb; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="4"] .confronto .rotulo {
+            top: 24px;
+            left: 30px;
+            transform: none;
+            padding: 0;
+            background: none;
+            color: inherit;
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="4"] .confronto p { margin-top: 60px; font-size: 34px; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="5"] { background: #122653; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="5"] .etapas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 48px;
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="5"] .etapas::before { display: none; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="5"] .etapas .passo {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            min-height: 300px;
+            padding: 24px;
+            border: 1px solid rgba(225, 233, 250, 0.35);
+            border-radius: 3px 24px 3px 24px;
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="5"] .etapas .passo.alvo { border-color: var(--aprovacao); background: var(--aprovacao); color: #fff; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="5"] .etapas .bola { border-color: #aec0ff; background: transparent; color: #aec0ff; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="5"] .etapas .passo.alvo .bola { background: #101b34; color: #fff; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="5"] .etapas b { font-size: 27px; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="5"] .etapas .passo span { color: #d4ddec; font-size: 21px; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="5"] .etapas .passo.alvo span { color: #e9efff; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="6"] { background: #e9f0fa; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="6"] .miolo {
+            margin: auto 18px auto 0;
+            padding: 46px;
+            border: 8px solid #101b34;
+            background: #fff;
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="6"] .checks { gap: 0; margin-top: 26px; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="6"] .checks div {
+            padding: 18px 0;
+            border-bottom: 1px solid #ced7e7;
+            border-radius: 0;
+            background: none;
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="6"] .checks i { border-radius: 4px; background: #101b34; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="6"] .apoio { max-width: none; font-size: 30px; }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="7"] { background: var(--paper-blue); }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="7"] .fluxo {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 10px;
+            margin-top: 58px;
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="7"] .fluxo .no {
+            display: grid;
+            place-items: center;
+            min-height: 170px;
+            padding: 16px;
+            border: 2px solid #101b34;
+            border-radius: 24px;
+            background: #fff;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .slide[data-deck="aprovacoesParadas"][data-slide="7"] .fluxo .no.alvo { background: #101b34; color: #fff; }
+        .slide[data-deck="aprovacoesParadas"][data-slide="7"] .fluxo .liga { color: var(--cobalt); }
+        .slide[data-deck="aprovacoesParadas"][data-slide="7"] .apoio { color: var(--ink-soft); }
+
         /* ---------- diagnóstico ----------
            Dentro de @media screen de propósito: nem o selo nem a marca de erro
            podem existir na exportação. Se estivessem fora, um @media print
@@ -1572,6 +1746,7 @@
              **palavra**   negrito
 
            BLOCOS (pode combinar mais de um no mesmo slide):
+             imagem: 'assets/arquivo.png' imagem local decorativa
              itens: []                    lista em cartão (+ fecho: '')
              matriz: {}                   4 quadrantes com eixos
              fluxo: []                    caixas encadeadas
@@ -1610,7 +1785,7 @@ const VISUAL = {
             pele: 'papel',      // papel | halo | pontos | liso
             cantos: 'padrao',   // padrao | macio | reto
             moldura: 'janela',  // pilula | linha | cantos | janela | nenhuma
-            marcaTopo: 'Automação para corretoras'   // '' desliga
+            marcaTopo: 'Sistemas sob medida'   // '' desliga
         };
 
         /* Ícones em SVG inline — traço de 1.7 como o do site. Inline e não CDN
@@ -2110,6 +2285,156 @@ const VISUAL = {
             }
             ],
 
+            foraDoSistema: [
+            {
+                tipo: 'capa',
+                sobretitulo: 'Siga este pedido',
+                titulo: 'O pedido entrou. {Quem assumiu?}',
+                imagem: 'assets/fluxo-fora-do-sistema.png',
+                apoio: 'O pedido está no sistema. A resposta depende de alguém lembrar o que ficou fora.'
+            },
+            {
+                tipo: 'texto',
+                sobretitulo: 'O primeiro desvio',
+                titulo: 'O pedido se divide em três lugares.',
+                texto: 'Na conversa fica o combinado. No sistema, só parte dos dados. Na planilha, o acompanhamento.',
+                fluxo: ['Conversa', 'Sistema', 'Controle paralelo'],
+                apoio: 'Nenhum lugar mostra o pedido inteiro.'
+            },
+            {
+                tipo: 'texto',
+                sobretitulo: 'A pergunta inevitável',
+                titulo: 'Em que pé está esse pedido?',
+                texto: 'Para responder, alguém precisa juntar as peças:',
+                pilha: ['Reabrir a conversa', 'Conferir a planilha', 'Perguntar no grupo'],
+                apoio: 'Uma atualização simples vira trabalho de reconstrução.'
+            },
+            {
+                tipo: 'texto',
+                sobretitulo: 'O ponto cego',
+                titulo: 'O problema está na passagem de bastão.',
+                texto: 'O registro confirma que o pedido entrou. Ele não mostra quem assumiu nem qual é o próximo passo.',
+                confronto: {
+                    ruim: { rotulo: 'O sistema registra', texto: 'Pedido recebido.' },
+                    bom: { rotulo: 'O fluxo precisa mostrar', texto: 'Responsável, contexto e próximo passo.' }
+                }
+            },
+            {
+                tipo: 'texto',
+                sobretitulo: 'A solução, na prática',
+                titulo: 'Um fluxo único para cada pedido.',
+                texto: 'O pedido entra com contexto e avança com responsável e próxima ação definidos:',
+                etapas: [
+                    { icone: 'conversa', titulo: 'Capturar o contexto', texto: 'dados e combinado junto do pedido' },
+                    { icone: 'cliente', titulo: 'Atribuir responsável', texto: 'cada etapa mostra quem assume' },
+                    { icone: 'check', titulo: 'Mostrar a próxima ação', texto: 'status e prazo visíveis para a equipe', alvo: true }
+                ]
+            },
+            {
+                tipo: 'texto',
+                sobretitulo: 'Dentro do pedido',
+                titulo: 'Tudo que importa, no mesmo registro.',
+                texto: 'Quem abre o pedido encontra:',
+                checks: [
+                    'O que foi solicitado',
+                    'O que ficou combinado',
+                    'Arquivos, prazo e histórico'
+                ],
+                apoio: 'A equipe entende o pedido sem reabrir conversas e planilhas.'
+            },
+            {
+                tipo: 'texto',
+                sobretitulo: 'Quando muda de mãos',
+                titulo: 'A próxima pessoa não começa do zero.',
+                texto: 'O pedido avança com o contexto e a tarefa da etapa seguinte:',
+                fluxo: ['Contexto', 'Responsável', 'Próxima ação'],
+                apoio: 'Quem recebe sabe por que o pedido chegou até ali e o que fazer agora.'
+            },
+            {
+                tipo: 'fecho',
+                titulo: 'Quem assumiu?<br>{O sistema mostra.}',
+                apoio: 'Cada etapa registra quem recebeu o pedido e qual é a próxima ação. Quem entra no fluxo sabe de onde continuar.',
+                imagem: 'assets/sistema-sob-medida-final.png'
+            }
+            ],
+
+            aprovacoesParadas: [
+            {
+                tipo: 'capa',
+                sobretitulo: 'Exemplo de aprovação',
+                titulo: 'Pedido travado.<br>{Quem decide?}',
+                imagem: 'assets/aprovacoes-gargalo-azul.png',
+                apoio: 'Se toda decisão sobe para a mesma pessoa, até o trabalho simples entra na fila.'
+            },
+            {
+                tipo: 'texto',
+                sobretitulo: 'A cena',
+                titulo: '“Pode aprovar?” não basta.',
+                texto: 'Sem valor, motivo ou prazo, ninguém consegue decidir de primeira.',
+                chat: [
+                    { de: 'cliente', texto: 'Pode aprovar este pedido?' },
+                    { de: 'equipe', texto: 'Qual é o valor, o motivo e o prazo?' }
+                ]
+            },
+            {
+                tipo: 'texto',
+                escuro: true,
+                sobretitulo: 'A fila invisível',
+                titulo: 'O trabalho espera pela resposta.',
+                texto: 'A equipe precisa refazer o caminho antes de receber uma decisão:',
+                pilha: ['Procurar informações', 'Explicar o pedido de novo', 'Esperar a aprovação'],
+                apoio: 'Sem decisão, a próxima etapa também para.'
+            },
+            {
+                tipo: 'texto',
+                sobretitulo: 'A causa',
+                titulo: 'O problema é como o pedido chega.',
+                texto: 'Sem critérios e dados mínimos, tudo parece exceção.',
+                confronto: {
+                    ruim: { rotulo: 'Sem regra', texto: 'Todo pedido sobe para o dono.' },
+                    bom: { rotulo: 'Com regra', texto: 'Cada pedido vai a quem pode decidir.' }
+                }
+            },
+            {
+                tipo: 'texto',
+                escuro: true,
+                sobretitulo: 'A solução, na prática',
+                titulo: 'Decisões com critério, não no improviso.',
+                texto: 'Um sistema sob medida segue as regras definidas pela empresa:',
+                etapas: [
+                    { icone: 'pasta', titulo: 'Receber o pedido completo', texto: 'valor, motivo e prazo no mesmo lugar' },
+                    { icone: 'lupa', titulo: 'Conferir a regra', texto: 'limite e tipo de decisão acordados' },
+                    { icone: 'cliente', titulo: 'Direcionar a decisão', texto: 'para quem tem responsabilidade', alvo: true }
+                ]
+            },
+            {
+                tipo: 'texto',
+                sobretitulo: 'Pedido rotineiro',
+                titulo: 'O comum segue sem subir para o dono.',
+                texto: 'Exemplo: dentro do limite acordado, o pedido vai ao responsável da área.',
+                checks: [
+                    'Valor e motivo registrados',
+                    'Responsável da área definido',
+                    'Status visível para quem solicitou'
+                ],
+                apoio: 'A equipe sabe quem responde e acompanha a decisão.'
+            },
+            {
+                tipo: 'texto',
+                sobretitulo: 'Pedido fora da regra',
+                titulo: 'A exceção sobe com contexto.',
+                texto: 'Se ultrapassa o limite ou exige julgamento, o gestor recebe o pedido completo — não uma mensagem solta.',
+                fluxo: ['Pedido completo', 'Critério', 'Gestor'],
+                apoio: 'Ele decide o que realmente precisa da sua atenção.'
+            },
+            {
+                tipo: 'fecho',
+                titulo: 'Quem decide?<br>{Está definido.}',
+                apoio: 'A rotina vai a quem pode decidir. Exceções chegam ao gestor com contexto. Cada pedido tem um caminho claro.',
+                imagem: 'assets/aprovacoes-fluxo-azul.png'
+            }
+            ],
+
             anunciosIA: [
             {
                 tipo: 'capa',
@@ -2179,9 +2504,14 @@ const VISUAL = {
 
         };
 
-        /* Ajuste por carrossel, sobre o VISUAL global. Serve para o deck cujo
-           tema não é da corretora não anunciar o nicho no topo. */
+        /* Mantém o rótulo original dos carrosséis de corretoras já publicados. */
         const VISUAL_POR_DECK = {
+            cotacao: { marcaTopo: 'Automação para corretoras' },
+            dores: { marcaTopo: 'Automação para corretoras' },
+            renovacaoInvisivel: { marcaTopo: 'Automação para corretoras' },
+            umaPorVez: { marcaTopo: 'Automação para corretoras' },
+            foraDoSistema: { pele: 'halo', cantos: 'reto', moldura: 'janela' },
+            aprovacoesParadas: { pele: 'liso', cantos: 'macio', moldura: 'cantos' },
             anunciosIA: { marcaTopo: '' }
         };
 
@@ -2189,6 +2519,7 @@ const VISUAL = {
 
         const ATIVO = 'anunciosIA';
         let SLIDES = DECKS[ATIVO];
+        let proximoPng = 0;
 
         /* ── daqui para baixo é a máquina; normalmente não precisa mexer ── */
 
@@ -2259,6 +2590,7 @@ const VISUAL = {
                 partes.push(`<h2 class="${cls}">${marcar(s.titulo)}</h2>`);
             }
             if (s.texto) partes.push(`<p class="texto-corrido">${marcar(s.texto)}</p>`);
+            if (s.imagem) partes.push(`<img class="arte${s.tipo === 'fecho' ? ' arte-fecho' : ''}" src="${s.imagem}" alt="">`);
 
             if (s.itens) {
                 partes.push(`<div class="cartao">
@@ -2436,8 +2768,8 @@ const VISUAL = {
 
         document.body.classList.add('pele-' + VISUAL.pele, 'cantos-' + VISUAL.cantos);
 
-        const htmlDoSlide = (s, i, total) => `
-            <section class="slide${(s.tipo === 'capa' || s.tipo === 'fecho' || s.escuro) ? ' escuro' : ''}${s.tipo === 'capa' ? ' capa' : ''}">
+        const htmlDoSlide = (s, i, total, deck) => `
+            <section class="slide${(s.tipo === 'capa' || s.tipo === 'fecho' || s.escuro) ? ' escuro' : ''}${s.tipo === 'capa' ? ' capa' : ''}" data-deck="${deck}" data-slide="${i + 1}">
                 ${quadro()}
                 ${s.seloCanto ? `<div class="selo-canto">${s.seloCanto}</div>` : ''}
                 ${topo()}
@@ -2463,11 +2795,13 @@ const VISUAL = {
             VIS = { ...VISUAL, ...(VISUAL_POR_DECK[nome] || {}) };
             SLIDES = DECKS[nome];
             DECK_ATUAL = nome;
-            saida.className = '';
-            saida.innerHTML = SLIDES.map((s, i) => htmlDoSlide(s, i, SLIDES.length)).join('');
+            proximoPng = 0;
+            saida.className = 'pele-' + VIS.pele + ' cantos-' + VIS.cantos;
+            saida.innerHTML = SLIDES.map((s, i) => htmlDoSlide(s, i, SLIDES.length, nome)).join('');
             document.getElementById('contador').textContent = `${nome} · ${SLIDES.length} slides · 1080×1350`;
             document.getElementById('voltar').hidden = false;
             document.getElementById('baixarPng').hidden = false;
+            document.getElementById('baixarPng').textContent = `Baixar PNG 1/${SLIDES.length} (1080×1350)`;
             document.getElementById('exportarPdf').hidden = false;
             document.getElementById('diagnostico').hidden = false;
             document.getElementById('copiarPendentes').hidden = true;
@@ -2519,7 +2853,7 @@ const VISUAL = {
             alvo.outerHTML = `
                 <form class="formulario" id="slotNovo" onsubmit="return false">
                     <label>Tema do carrossel
-                        <input id="fTema" placeholder="ex: renovação que escapa" autofocus>
+                        <input id="fTema" placeholder="ex: equipe usa o sistema e ainda volta à planilha" autofocus>
                     </label>
                     <label>Quantos slides
                         <input id="fSlides" type="number" min="4" max="20" value="8">
@@ -2622,8 +2956,8 @@ const VISUAL = {
             saida.innerHTML = Object.entries(DECKS).map(([nome, slides]) => {
                 VIS = { ...VISUAL, ...(VISUAL_POR_DECK[nome] || {}) };
                 return `
-                <a class="cartao-deck" href="?deck=${nome}">
-                    <div class="vitrine"><div class="escala">${htmlDoSlide(slides[0], 0, slides.length)}</div></div>
+                <a class="cartao-deck pele-${VIS.pele} cantos-${VIS.cantos}" href="?deck=${nome}">
+                    <div class="vitrine"><div class="escala">${htmlDoSlide(slides[0], 0, slides.length, nome)}</div></div>
                     <div class="ficha">
                         <b>${nomeDoDeck(slides)}</b>
                         <span>${nome} · ${slides.length} slides</span>
@@ -3042,22 +3376,22 @@ const VISUAL = {
             botao.disabled = true;
 
             try {
-                for (let i = 0; i < slides.length; i++) {
-                    avisar(`gerando ${i + 1}/${slides.length}…`);
-                    const canvas = await html2canvas(slides[i], {
-                        width: LARGURA,
-                        height: ALTURA,
-                        scale: 1,
-                        useCORS: true,
-                        backgroundColor: null,
-                        logging: false
-                    });
-                    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-                    baixar(blob, `elumina-${DECK_ATUAL}-${String(i + 1).padStart(2, '0')}.png`);
-                    // o Chrome engasga com downloads em rajada
-                    await new Promise(r => setTimeout(r, 350));
-                }
-                avisar(`✓ ${slides.length} PNGs baixados`);
+                const i = proximoPng;
+                await Promise.all([...slides[i].querySelectorAll('img')].map(img => img.decode()));
+                avisar(`gerando ${i + 1}/${slides.length}…`);
+                const canvas = await html2canvas(slides[i], {
+                    width: LARGURA,
+                    height: ALTURA,
+                    scale: 1,
+                    useCORS: true,
+                    backgroundColor: null,
+                    logging: false
+                });
+                const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+                baixar(blob, `elumina-${DECK_ATUAL}-${String(i + 1).padStart(2, '0')}.png`);
+                proximoPng = (i + 1) % slides.length;
+                botao.textContent = `Baixar PNG ${proximoPng + 1}/${slides.length} (1080×1350)`;
+                avisar(i + 1 === slides.length ? `✓ ${slides.length} PNGs baixados` : `✓ PNG ${i + 1}/${slides.length} baixado; clique para o próximo`);
             } catch (e) {
                 avisar('falhou: ' + e.message);
                 console.error(e);

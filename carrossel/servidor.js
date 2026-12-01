@@ -44,22 +44,55 @@ TAREFA: acrescente uma nova entrada ao objeto DECKS com ${slides} slides sobre:
 "${tema}"${obs ? `\n\nOBSERVAÇÕES DO AUTOR: ${obs}` : ''}
 
 REGRAS (todas obrigatórias):
-- A Elumina IA atende EXCLUSIVAMENTE corretoras de seguros. Todo o conteúdo
-  fala com o dono ou a operação de uma corretora.
-- NUNCA cite nome de ferramenta ou integração (nem CRM, multicálculo ou
-  seguradora específicos). Fale do que é feito, não de com o quê.
-- NUNCA invente estatística, percentual ou pesquisa. Quando precisar de
-  comparação, use escala qualitativa (o bloco "barras" aceita rótulos em
-  texto) em vez de número inventado.
-- O último slide fecha por AUTORIDADE: assenta a ideia, não pede comentário,
-  DM nem clique.
+- A Elumina IA desenvolve sistemas personalizados para resolver problemas
+  reais de empresas de diferentes setores. Automação, agentes de IA e
+  integrações são possibilidades escolhidas conforme o processo.
+- Fale com donos e gestores. Comece por um gargalo operacional concreto,
+  explique sua consequência e mostre como diagnosticar ou resolver o fluxo.
+  Se o tema trouxer um setor específico, adapte o exemplo a ele; caso
+  contrário, não limite a mensagem a um nicho.
+- Estruture o carrossel como uma história curta: cena concreta, pergunta ou
+  tensão, o que acontece no caminho, descoberta e conclusão. A capa deve abrir
+  uma curiosidade específica; cada slide avança o mesmo fio e o último responde
+  ao gancho. Deixe o título da capa curto e destaque com {} apenas um trecho
+  que caiba em uma linha. Adapte o ritmo ao número de slides, sem rótulos
+  engessados.
+- Não conte uma situação hipotética como se fosse um caso real, cliente ou
+  experiência própria. Se precisar de um exemplo imaginado, deixe isso claro.
+- Torne a história persuasiva pelo reconhecimento do problema: mostre o que
+  acontece na rotina, o esforço que isso exige e a decisão que resolve a causa.
+  Cada slide deve acrescentar algo novo. Corte abstrações e frases repetidas;
+  não use urgência artificial nem prometa resultado.
+- Nos slides finais, mostre a solução em uso: o que entra no fluxo, como a
+  ação avança e o que a pessoa consegue ver ou fazer. Adapte ao tema e mostre
+  responsabilidades e status quando fizer sentido. Se houver espaço, dedique
+  mais de um slide a cenas diferentes da solução. Não termine só no diagnóstico.
+- Fale primeiro do que precisa funcionar. Cite uma ferramenta específica
+  somente quando ela for essencial para entender o assunto.
+- NUNCA invente estatísticas, clientes, casos, pesquisas, resultados ou ROI.
+  Trate retorno sobre investimento como algo a medir no contexto de cada
+  empresa, sem promessa. Para comparações sem dados, use termos qualitativos.
+- O último slide retoma a pergunta ou cena da capa e responde com uma mudança
+  concreta na rotina. Evite apenas repetir a lista da solução ou usar um slogan.
+  Feche por AUTORIDADE, sem pedir comentário, DM nem clique.
 - Varie a sequência de blocos em relação aos decks que já existem no arquivo.
-  Não repita o mesmo encadeamento de um deck existente.
-- Use os blocos e os símbolos que já existem no arquivo. Não invente bloco
-  novo nem componente de CSS.
-- NÃO altere os decks existentes, o objeto VISUAL, o valor de ATIVO, o CSS
-  nem qualquer outra parte do arquivo. Sua única mudança é acrescentar a nova
-  entrada dentro de DECKS.
+  Não repita o mesmo encadeamento de um deck existente. Dê respiro aos slides
+  e use blocos visuais quando eles explicarem melhor a ideia que um parágrafo.
+- Crie uma direção visual própria para o tema em TODOS os slides, inclusive os
+  internos: varie composição, hierarquia, fundo e tratamento dos blocos.
+  Trocar só a capa, a imagem final ou a cor não basta. Use CSS específico do
+  novo deck com .slide[data-deck="chave"] e [data-slide="n"], sem afetar os outros.
+- Mantenha a paleta da Elumina IA: navy #0a1020, cobalto #4f70ff, azul-claro
+  #00a3ff, branco e fundos claros azulados. A identidade nova vem do layout,
+  não de inserir uma cor de marca diferente.
+- Use os blocos e os símbolos que já existem no arquivo, apenas quando forem
+  pertinentes ao tema. Não use ícones de seguros em temas gerais. Prefira
+  recompor os blocos existentes com CSS específico a criar blocos novos.
+- Acrescente para o novo deck uma entrada em VISUAL_POR_DECK, escolhendo pele,
+  cantos e moldura entre as opções documentadas para dar identidade própria.
+- NÃO altere os decks existentes, as entradas existentes de VISUAL_POR_DECK,
+  o objeto VISUAL, o valor de ATIVO nem o CSS global. Suas mudanças são as
+  novas entradas em DECKS e VISUAL_POR_DECK e o CSS isolado do novo deck.
 - Português do Brasil, tom sóbrio e concreto. Nada de linguagem de propaganda.
 
 Ao terminar, responda apenas com a chave que você deu ao deck.`;
