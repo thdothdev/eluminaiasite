@@ -254,13 +254,15 @@ body.nv {
 @keyframes fade-up { to { opacity: 1; transform: none; } }
 
 /* fluxo Sinais → Ação */
-.flow {
+/* .nv .flow vence o reset de listas (.nv ol), que zerava a margem automática e o
+   espaço de cima: o bloco ia para a esquerda e a linha descolava dos pontos. */
+.nv .flow {
     position: relative;
-    padding-inline: var(--gutter) !important;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 16px;
-    padding-top: 28px;
+    margin-inline: auto;
+    padding: 28px var(--gutter) 0;
 }
 .flow li { position: relative; display: grid; gap: 2px; padding-top: 18px; }
 .flow li::before {
@@ -279,27 +281,30 @@ body.nv {
 .flow strong { font-family: var(--display); font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
 .flow small { color: var(--muted); font-size: 0.875rem; }
 
+/* a linha atravessa a tela inteira, de ponta a ponta, passando pelo centro dos pontos */
 .flow-line {
     position: absolute;
     top: 28px;
-    left: var(--gutter);
-    right: var(--gutter);
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
     height: 1px;
     overflow: hidden;
     background: var(--line-strong);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .flow-pulse {
     position: absolute;
     inset: 0 auto 0 0;
-    width: 22%;
+    width: 18%;
     background: linear-gradient(90deg, transparent, var(--cobalt-hi), transparent);
-    animation: pulse-run 3.6s var(--ease) infinite;
+    animation: pulse-run 4.2s var(--ease) infinite;
 }
-@keyframes pulse-run { from { transform: translateX(-100%); } to { transform: translateX(460%); } }
+@keyframes pulse-run { from { transform: translateX(-100%); } to { transform: translateX(560%); } }
 
 @media (max-width: 719px) { .flow-line { display: none; } }
 @media (min-width: 720px) {
-    .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .nv .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ── Marquee ────────────────────────────────────────────────────────── */
