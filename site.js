@@ -225,7 +225,7 @@
     /* Cards do blog vêm do script.js compartilhado como "01 / sinal · 30 de julho";
        nesta página mostramos só a data. */
     function blogMeta() {
-        const grid = document.getElementById('home-blog-grid');
+        const grid = document.getElementById('home-blog-grid') || document.querySelector('#all-blog-grid .grid');
         if (!grid) return;
         const fix = () => grid.querySelectorAll('.insight-meta span').forEach(s => {
             const i = s.textContent.indexOf('·');
@@ -235,8 +235,25 @@
         fix();
     }
 
+    /* ── Barra de leitura do artigo ── */
+    function readProgress() {
+        const bar = document.querySelector('.read-progress');
+        const body = document.getElementById('article-container');
+        if (!bar || !body) return;
+        let ticking = false;
+        const update = () => {
+            ticking = false;
+            const r = body.getBoundingClientRect();
+            const total = r.height - window.innerHeight * 0.6;
+            bar.style.setProperty('--read', total > 0 ? clamp(-r.top / total).toFixed(3) : 0);
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        update();
+    }
+
     function init() {
         blogMeta();
+        readProgress();
         document.querySelectorAll('canvas.beams').forEach(beams);
         document.querySelectorAll('[data-split]').forEach(splitWords);
         spotlights();

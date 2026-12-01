@@ -34,9 +34,7 @@
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=Schibsted+Grotesk:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <!-- utilitários usados pelos modais e pelo script.js compartilhado -->
-    <link rel="stylesheet" href="tailwind-build.css">
-    <link rel="stylesheet" href="home.css?v=20261201">
+    <link rel="stylesheet" href="site.css?v=20261201b">
     <script defer src="https://unpkg.com/lucide@1.28.0/dist/umd/lucide.min.js"></script>
     <script type="application/ld+json">
     {
@@ -375,30 +373,28 @@
     </footer>
 
     <!-- Privacy Modal -->
-    <div id="modal-privacy"
-        class="fixed inset-0 z-[60] flex items-center justify-center bg-[#0B0B12]/90 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+    <div id="modal-privacy" class="modal opacity-0 pointer-events-none"
         role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title" aria-hidden="true" tabindex="-1">
-        <div
-            class="modal-box rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col  transform scale-95 transition-transform duration-300 m-4">
+        <div class="modal-panel scale-95">
             <!-- Header -->
-            <div class="flex justify-between items-center p-6 border-b border-white/10">
-                <h3 id="modal-privacy-title" class="text-xl font-bold text-white">Política de Privacidade</h3>
-                <button onclick="closeModal('modal-privacy')" aria-label="Fechar política de privacidade" class="text-gray-400 hover:text-white transition-colors">
-                    <i data-lucide="x" class="w-6 h-6"></i>
+            <div class="modal-head">
+                <h2 id="modal-privacy-title" class="modal-title">Política de Privacidade</h2>
+                <button onclick="closeModal('modal-privacy')" aria-label="Fechar política de privacidade" class="modal-close">
+                    <i data-lucide="x"></i>
                 </button>
             </div>
             <!-- Content -->
-            <div class="overflow-y-auto p-6 text-gray-300 space-y-4 text-sm leading-relaxed custom-scrollbar">
-                <p class="text-xs text-gray-500">Última atualização: Novembro de 2025</p>
+            <div class="modal-body legal">
+                <p class="legal-date">Última atualização: Novembro de 2025</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">1. Visão Geral</h4>
+                <h3>1. Visão Geral</h3>
                 <p>Esta Política de Privacidade descreve como a Elumina ("nós", "nosso") coleta, usa, armazena e protege
                     as informações pessoais dos visitantes ("você") do nosso site eluminaia.com.</p>
                 <p>Ao acessar ou usar nosso site, você concorda com os termos desta Política de Privacidade.</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">2. Informações que Coletamos</h4>
+                <h3>2. Informações que Coletamos</h3>
                 <p>Coletamos informações de duas formas:</p>
-                <ul class="list-disc pl-5 space-y-2">
+                <ul>
                     <li><strong>a) Informações Fornecidas Voluntariamente por Você:</strong>
                         <br>Formulários de Contato: Quando você preenche nosso formulário de contato (na página "Sobre
                         Nós" ou outras), coletamos seu nome, e-mail e a mensagem que você nos envia.
@@ -414,9 +410,9 @@
                     </li>
                 </ul>
 
-                <h4 class="text-white font-semibold text-base mt-4">3. Como Usamos Suas Informações</h4>
+                <h3>3. Como Usamos Suas Informações</h3>
                 <p>Usamos suas informações pessoais para os seguintes propósitos:</p>
-                <ul class="list-disc pl-5 space-y-1">
+                <ul>
                     <li>Responder às suas solicitações: Para retornar o contato feito através de nossos formulários.
                     </li>
                     <li>Gerenciar agendamentos: Para confirmar e realizar as reuniões de diagnóstico.</li>
@@ -426,11 +422,11 @@
                         e-mail para enviar "Insights Elumina" e novidades.</li>
                 </ul>
 
-                <h4 class="text-white font-semibold text-base mt-4">4. Compartilhamento de Informações</h4>
+                <h3>4. Compartilhamento de Informações</h3>
                 <p>A Elumina não vende suas informações pessoais.</p>
                 <p>Podemos compartilhar suas informações apenas com provedores de serviços terceirizados que nos ajudam
                     a operar o site, como:</p>
-                <ul class="list-disc pl-5 space-y-1">
+                <ul>
                     <li>Plataformas de Agendamento (ex: Calendly): Para gerenciar os diagnósticos.</li>
                     <li>Processadores de Formulários (ex: Formspree): Para nos entregar com segurança as mensagens dos
                         formulários.</li>
@@ -439,9 +435,9 @@
                 <p>Exigimos que esses provedores protejam suas informações e as usem apenas para os fins contratados.
                 </p>
 
-                <h4 class="text-white font-semibold text-base mt-4">5. Seus Direitos (LGPD)</h4>
+                <h3>5. Seus Direitos (LGPD)</h3>
                 <p>Em conformidade com a Lei Geral de Proteção de Dados (LGPD), você tem o direito de:</p>
-                <ul class="list-disc pl-5 space-y-1">
+                <ul>
                     <li>Acessar seus dados pessoais que possuímos.</li>
                     <li>Corrigir dados incompletos, inexatos ou desatualizados.</li>
                     <li>Solicitar a exclusão de seus dados.</li>
@@ -449,15 +445,15 @@
                 </ul>
                 <p>Para exercer seus direitos, entre em contato conosco pelo e-mail: contato@eluminaia.com.</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">6. Segurança dos Dados</h4>
+                <h3>6. Segurança dos Dados</h3>
                 <p>Empregamos medidas de segurança técnicas e administrativas razoáveis para proteger suas informações.
                     No entanto, nenhum sistema de transmissão pela internet é 100% seguro.</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">7. Alterações nesta Política</h4>
+                <h3>7. Alterações nesta Política</h3>
                 <p>Podemos atualizar esta Política de Privacidade periodicamente. A data da última atualização será
                     sempre indicada no topo desta página.</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">8. Fale Conosco</h4>
+                <h3>8. Fale Conosco</h3>
                 <p>Se você tiver qualquer dúvida sobre esta Política de Privacidade, entre em contato conosco pelo
                     e-mail: contato@eluminaia.com.</p>
             </div>
@@ -465,56 +461,53 @@
     </div>
 
     <!-- Terms Modal -->
-    <div id="modal-terms"
-        class="fixed inset-0 z-[60] flex items-center justify-center bg-[#0B0B12]/90 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+    <div id="modal-terms" class="modal opacity-0 pointer-events-none"
         role="dialog" aria-modal="true" aria-labelledby="modal-terms-title" aria-hidden="true" tabindex="-1">
-        <div
-            class="modal-box rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col  transform scale-95 transition-transform duration-300 m-4">
+        <div class="modal-panel scale-95">
             <!-- Header -->
-            <div class="flex justify-between items-center p-6 border-b border-white/10">
-                <h3 id="modal-terms-title" class="text-xl font-bold text-white">Termos de Uso</h3>
-                <button onclick="closeModal('modal-terms')" aria-label="Fechar termos de uso" class="text-gray-400 hover:text-white transition-colors">
-                    <i data-lucide="x" class="w-6 h-6"></i>
+            <div class="modal-head">
+                <h2 id="modal-terms-title" class="modal-title">Termos de Uso</h2>
+                <button onclick="closeModal('modal-terms')" aria-label="Fechar termos de uso" class="modal-close">
+                    <i data-lucide="x"></i>
                 </button>
             </div>
             <!-- Content -->
-            <div class="overflow-y-auto p-6 text-gray-300 space-y-4 text-sm leading-relaxed custom-scrollbar">
-                <p class="text-xs text-gray-500">Última atualização: Novembro de 2025</p>
+            <div class="modal-body legal">
+                <p class="legal-date">Última atualização: Novembro de 2025</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">1. Aceitação dos Termos</h4>
+                <h3>1. Aceitação dos Termos</h3>
                 <p>Bem-vindo ao site da Elumina ("Elumina", "nós", "nosso"). Estes Termos de Uso regem seu acesso e uso
                     do nosso site eluminaia.com e todos os seus subdomínios, incluindo nosso Blog ("Insights Elumina").
                 </p>
                 <p>Ao acessar ou usar nosso site, você concorda em cumprir e estar vinculado a estes Termos de Uso e à
                     nossa Política de Privacidade. Se você não concordar com estes termos, não utilize nosso site.</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">2. Propriedade Intelectual</h4>
+                <h3>2. Propriedade Intelectual</h3>
                 <p>Todo o conteúdo presente neste site - incluindo, mas não se limitando a textos, gráficos, logotipos,
                     ícones, imagens, artigos de blog e o nome "Elumina" - é propriedade exclusiva da Elumina e protegido
                     pelas leis brasileiras de direitos autorais e propriedade intelectual.</p>
                 <p>Nenhuma parte do site pode ser copiada, reproduzida, republicada, distribuída ou transmitida de
                     qualquer forma sem nossa autorização prévia por escrito.</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">3. Uso Permitido e Restrições</h4>
+                <h3>3. Uso Permitido e Restrições</h3>
                 <p>Você concorda em usar o site apenas para fins legais e de maneira que não infrinja os direitos de, ou
                     restrinja o uso por, qualquer terceiro.</p>
                 <p>Você está proibido de:</p>
-                <ul class="list-disc pl-5 space-y-1">
+                <ul>
                     <li>Usar o site para fins fraudulentos ou ilegais.</li>
                     <li>Tentar obter acesso não autorizado aos nossos sistemas ou redes.</li>
                     <li>Transmitir qualquer material que seja difamatório, ofensivo ou obsceno.</li>
                     <li>Interferir no funcionamento adequado do site (ex: spam, vírus).</li>
                 </ul>
 
-                <h4 class="text-white font-semibold text-base mt-4">4. Isenção de Responsabilidade (Conteúdo do Blog)
-                </h4>
+                <h3>4. Isenção de Responsabilidade (Conteúdo do Blog)</h3>
                 <p>O conteúdo fornecido em nosso site, especialmente em nosso Blog "Insights Elumina", é apenas para
                     fins informativos e educacionais.</p>
                 <p>As informações não constituem conselho profissional, financeiro, jurídico ou médico. A Elumina não se
                     responsabiliza por quaisquer decisões ou ações tomadas com base no conteúdo do nosso site. Sempre
                     consulte um profissional qualificado para conselhos específicos sobre sua situação.</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">5. Links de Terceiros</h4>
+                <h3>5. Links de Terceiros</h3>
                 <p>Nosso site pode conter links para sites de terceiros que não são de nossa propriedade ou controle
                     (por exemplo, links de agendamento como Calendly, redes sociais ou processadores de formulários como
                     Formspree).</p>
@@ -522,17 +515,17 @@
                     Recomendamos que você leia os termos e as políticas de privacidade de qualquer site de terceiro que
                     visitar.</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">6. Limitação de Responsabilidade</h4>
+                <h3>6. Limitação de Responsabilidade</h3>
                 <p>Na extensão máxima permitida pela lei, a Elumina não será responsável por quaisquer danos diretos,
                     indiretos, incidentais ou consequenciais resultantes do uso ou da incapacidade de usar nosso site ou
                     seu conteúdo.</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">7. Modificações dos Termos</h4>
+                <h3>7. Modificações dos Termos</h3>
                 <p>Reservamo-nos o direito de modificar estes Termos de Uso a qualquer momento. Quaisquer alterações
                     entrarão em vigor imediatamente após a publicação no site. A data da "Última Atualização" no topo
                     desta página será alterada.</p>
 
-                <h4 class="text-white font-semibold text-base mt-4">Dúvidas sobre os Termos?</h4>
+                <h3>Dúvidas sobre os Termos?</h3>
                 <p>Se você tiver alguma dúvida sobre estes Termos de Uso, entre em contato conosco em:
                     contato@eluminaia.com</p>
             </div>
@@ -540,7 +533,7 @@
     </div>
 
     <script src="script.js?v=20261201-home"></script>
-    <script src="home.js?v=20261201"></script>
+    <script src="site.js?v=20261201b"></script>
 </body>
 
 </html>

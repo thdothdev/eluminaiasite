@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#070a12">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#05070d">
     <!-- SEO Meta Tags: default fallback below, overwritten per-article by initBlogPost() in script.js -->
     <link rel='icon' type='image/png' href='assets/favicon.png?v=2'>
     <title id="meta-title">Blog - Elumina IA</title>
@@ -27,260 +27,271 @@
         content="Análises sobre agentes de IA, automação, integração e desenho de processos.">
     <meta property="twitter:image" content="https://eluminaia.com/assets/og-image.png">
     <script id="meta-jsonld" type="application/ld+json"></script>
-    <link rel="stylesheet" href="tailwind-build.css">
-    <!-- Lucide: `defer` tira do caminho da primeira renderização (eram ~97KB bloqueando o
-         <head>); versão fixada elimina o redirect do @latest e evita quebra surpresa.
-         Seguro porque script.js só chama lucide.createIcons() dentro do DOMContentLoaded,
-         que dispara depois dos scripts deferidos. -->
-    <script defer src="https://unpkg.com/lucide@1.28.0/dist/umd/lucide.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Spline+Sans+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=Schibsted+Grotesk:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"
         rel="stylesheet">
-    <style>
-        .light-card {
-            background: #FFFFFF;
-            border: 1px solid #ECEDF2;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .light-card:hover {
-            border-color: #C7D2FE;
-            box-shadow: 0 8px 24px -8px rgba(11, 11, 18, 0.12);
-            transform: translateY(-4px);
-        }
-
-        /* Scroll reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .reveal {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
-        }
-
-        /* Typography overrides for blog content */
-        .prose h2,
-        .prose h3 {
-            color: #0B0B12;
-            font-family: 'Manrope', sans-serif;
-            font-weight: 700;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .prose h2 {
-            font-size: 1.875rem;
-            line-height: 2.25rem;
-        }
-
-        .prose h3 {
-            font-size: 1.5rem;
-            line-height: 2rem;
-        }
-
-        .prose p {
-            color: #4B5563;
-            margin-bottom: 1.5rem;
-            line-height: 1.75;
-            font-size: 1.125rem;
-        }
-
-        .prose strong {
-            color: #0B0B12;
-            font-weight: 600;
-        }
-
-        .prose ul {
-            list-style-type: disc;
-            padding-left: 1.5rem;
-            margin-bottom: 1.5rem;
-            color: #4B5563;
-        }
-
-        .prose li {
-            margin-bottom: 0.5rem;
-        }
-    </style>
-    <link rel="stylesheet" href="style.css?v=20260909-article-covers">
+    <link rel="stylesheet" href="site.css?v=20261201b">
+    <script defer src="https://unpkg.com/lucide@1.28.0/dist/umd/lucide.min.js"></script>
     <meta name="google-site-verification" content="SeOyNOEPhskC3ZgAjyBDaT74avCYw5ZLLjl1-FtR0ks" />
 </head>
 
-<body class="site-article bg-white text-[#0B0B12] font-sans selection:bg-primary/30 selection:text-white overflow-x-hidden">
+<body class="nv">
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <div class="read-progress" aria-hidden="true"><span></span></div>
 
-    <!-- Header (Same as index.html) -->
-    <header class="nav-pill-wrap" id="header">
-        <div class="glass-nav nav-pill flex">
-            <!-- Logo -->
-            <a href="index.html" class="flex items-center cursor-pointer group shrink-0" aria-label="Elumina IA — início">
-                <img src="assets/logo2.png?v=2" alt="Elumina IA Logo" width="900" height="266" class="h-12 w-auto object-contain">
+    <header class="nav-pill-wrap">
+        <div class="nav-bar">
+            <a href="index.html" class="nav-logo" aria-label="Elumina IA — início">
+                <img src="assets/logo.png?v=2" alt="Elumina IA" width="900" height="266">
             </a>
-
-            <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center gap-8">
-                <a href="index.html#solucoes" class="text-sm font-medium transition-colors">Soluções</a>
-                <a href="index.html#aplicacoes" class="text-sm font-medium transition-colors">Aplicações</a>
-                <a href="index.html#metodo" class="text-sm font-medium transition-colors">Método</a>
-                <a href="blog.html" class="text-sm font-medium text-white transition-colors">Blog</a>
+            <nav class="nav-links" aria-label="Principal">
+                <a href="index.html#solucoes">Soluções</a>
+                <a href="index.html#aplicacoes">Aplicações</a>
+                <a href="index.html#metodo">Método</a>
+                <a href="blog.html" aria-current="page">Blog</a>
             </nav>
-
-            <!-- CTA -->
-            <div class="flex items-center gap-4">
-                <a href="https://wa.me/558181587312?text=Ol%C3%A1%20Matheus!%20Vi%20o%20site%20da%20Elumina%20e%20gostaria%20de%20falar%20com%20um%20especialista%20em%20automa%C3%A7%C3%A3o."
-                    target="_blank"
-                    class="nav-cta nav-pill-cta hidden md:inline-flex items-center justify-center gap-2 font-semibold text-sm hover:bg-gray-200 transition-colors">
-                    <span>Conversar pelo WhatsApp</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </a>
-                <!-- Mobile Toggle -->
-                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
-                    <i data-lucide="menu" class="w-7 h-7"></i>
-                </button>
-            </div>
+            <a class="btn btn-primary btn-sm nav-cta" data-magnetic
+                href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20iniciar%20um%20diagn%C3%B3stico%20para%20entender%20como%20a%20Elumina%20pode%20ajudar%20no%20meu%20projeto."
+                target="_blank" rel="noopener noreferrer">
+                Fazer diagnóstico <i data-lucide="arrow-up-right"></i>
+            </a>
+            <button id="mobile-menu-btn" class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
         </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="nav-pill-menu md:hidden transition-all duration-300 ease-in-out opacity-0 -translate-y-4 pointer-events-none">
-            <div class="space-y-2">
-                <a href="index.html#solucoes"
-                    class="block px-3 py-3 rounded-lg text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Soluções</a>
-                <a href="index.html#aplicacoes"
-                    class="block px-3 py-3 rounded-lg text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Aplicações</a>
-                <a href="index.html#metodo"
-                    class="block px-3 py-3 rounded-lg text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Método</a>
-                <a href="blog.html"
-                    class="block px-3 py-3 rounded-lg text-base font-medium text-white bg-white/5">Blog</a>
-                <div class="pt-4 mt-4 border-t border-white/5">
-                    <a href="https://wa.me/558181587312?text=Ol%C3%A1%20Matheus!%20Vi%20o%20site%20da%20Elumina%20e%20gostaria%20de%20falar%20com%20um%20especialista%20em%20automa%C3%A7%C3%A3o."
-                        class="gradient-bg block w-full text-center px-6 py-3 rounded-lg text-white font-bold hover:brightness-110">
-                        Conversar pelo WhatsApp
-                    </a>
-                </div>
-            </div>
+        <div id="mobile-menu" class="nav-mobile opacity-0 -translate-y-4 pointer-events-none">
+            <a href="index.html#solucoes">Soluções</a>
+            <a href="index.html#aplicacoes">Aplicações</a>
+            <a href="index.html#metodo">Método</a>
+            <a href="blog.html" aria-current="page">Blog</a>
+            <a class="btn btn-primary"
+                href="https://wa.me/558181587312?text=Ol%C3%A1!%20Quero%20iniciar%20um%20diagn%C3%B3stico%20para%20entender%20como%20a%20Elumina%20pode%20ajudar%20no%20meu%20projeto."
+                target="_blank" rel="noopener noreferrer">Fazer diagnóstico inicial</a>
         </div>
     </header>
 
-    <!-- Post Content -->
-    <main id="conteudo" class="pt-32 pb-24 relative">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Back Button -->
-            <a href="blog.html"
-                class="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors mb-12 font-medium">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                Voltar ao blog
-            </a>
+    <main id="conteudo" class="article-page">
+        <div class="wrap article-wrap">
+            <a class="back-link" href="blog.html"><i data-lucide="arrow-left"></i> Voltar ao blog</a>
 
-            <!-- Loading State -->
-            <div id="loading" class="text-center py-20">
-                <div
-                    class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4">
-                </div>
-                <p class="text-muted">Carregando artigo…</p>
+            <div id="loading" class="article-state">
+                <span class="spinner" aria-hidden="true"></span>
+                <p>Carregando artigo…</p>
             </div>
 
-            <!-- Error State -->
-            <div id="error-message" class="hidden text-center py-20">
-                <i data-lucide="alert-circle" class="w-16 h-16 text-red-500 mx-auto mb-4"></i>
-                <h1 class="text-3xl font-bold text-text-ink mb-4">Artigo não encontrado</h1>
-                <p class="text-muted mb-8">O artigo que você está procurando não existe ou foi removido.</p>
-                <a href="index.html"
-                    class="px-8 py-3 bg-primary text-white rounded-full font-bold hover:brightness-110 transition-[filter]">Ir
-                    para a Home</a>
+            <div id="error-message" class="article-state hidden">
+                <h1>Artigo não encontrado</h1>
+                <p>O artigo que você procura não existe ou foi removido.</p>
+                <a class="btn btn-ghost" href="blog.html">Ver todos os artigos</a>
             </div>
 
-            <!-- Article Content -->
-            <article id="article-container" class="hidden animate-slide-up">
-                <!-- Header -->
-                <header class="article-heading mb-12">
-                    <div
-                        class="article-date inline-flex items-center gap-2 text-primary text-sm font-medium mb-6">
-                        <i data-lucide="calendar" class="w-4 h-4"></i>
-                        <span id="post-date">...</span>
-                    </div>
-                    <h1 id="post-title"
-                        class="text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-text-ink leading-tight mb-8">
-                        ...</h1>
+            <article id="article-container" class="hidden">
+                <header class="article-head">
+                    <span class="tag" id="post-date">…</span>
+                    <h1 id="post-title">…</h1>
                 </header>
 
-                <figure class="article-media article-cover w-full mb-16">
+                <figure class="article-cover">
                     <img id="post-image" src="" alt="" width="1536" height="1024" decoding="async">
                 </figure>
 
-                <!-- Body -->
-                <div id="post-content" class="prose max-w-none">
-                    <!-- HTML Content injected here -->
-                </div>
+                <div id="post-content" class="prose"></div>
 
-                <!-- Footer CTA -->
-                <div
-                    class="reveal mt-20 p-8 md:p-12 rounded-3xl light-card bg-gradient-to-br from-primary/5 to-transparent text-center">
-                    <h3 class="text-2xl md:text-3xl font-bold text-text-ink mb-4">Existe um processo parecido na sua empresa?</h3>
-                    <p class="text-muted mb-8 max-w-xl mx-auto">Conte como ele funciona hoje. A Elumina ajuda a organizar as possibilidades antes de definir a tecnologia.</p>
-                    <a href="https://tally.so/r/3XA9xg" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-white font-bold text-lg hover:brightness-110 transition-[filter,transform] shadow-lg hover:-translate-y-1">
-                        <i data-lucide="message-circle" class="w-5 h-5"></i>
-                        Fazer diagnóstico inicial
+                <aside class="article-cta spot">
+                    <h2>Existe um processo parecido na sua empresa?</h2>
+                    <p>Conte como ele funciona hoje. A Elumina ajuda a organizar as possibilidades antes de definir a tecnologia.</p>
+                    <a class="btn btn-primary" data-magnetic href="https://tally.so/r/3XA9xg" target="_blank" rel="noopener noreferrer">
+                        Fazer diagnóstico inicial <i data-lucide="arrow-up-right"></i>
                     </a>
-                </div>
+                </aside>
             </article>
         </div>
     </main>
 
-    <!-- Footer (Simplified) -->
-    <footer class="bg-[#0B0B12] border-t border-white/5 pt-16 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
-                <div class="flex items-center gap-2">
-                    <img src="assets/logo.png?v=2" alt="Elumina IA" width="900" height="266" class="h-12 w-auto object-contain">
-                </div>
-
-                <div class="flex gap-6 items-center">
-                    <a href="https://www.instagram.com/eluminaia/" target="_blank"
-                        class="text-gray-500 hover:text-white transition-colors" title="Instagram" aria-label="Instagram da Elumina IA">
-                        <i data-lucide="camera" class="w-6 h-6"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/company/elumina-ia/" target="_blank"
-                        class="text-gray-500 hover:text-white transition-colors" title="LinkedIn" aria-label="LinkedIn da Elumina IA">
-                        <i data-lucide="briefcase-business" class="w-6 h-6"></i>
-                    </a>
-                    <a href="https://wa.me/558181587312" target="_blank"
-                        class="text-gray-500 hover:text-white transition-colors" title="WhatsApp" aria-label="WhatsApp da Elumina IA">
-                        <i data-lucide="phone" class="w-6 h-6"></i>
-                    </a>
-                    <a href="mailto:contato@eluminaia.com"
-                        class="text-gray-500 hover:text-primary transition-colors flex items-center gap-2 group"
-                        title="E-mail">
-                        <i data-lucide="mail" class="w-6 h-6 group-hover:text-primary transition-colors"></i>
-                        <span class="hidden md:inline text-sm font-medium">contato@eluminaia.com</span>
-                    </a>
-                </div>
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <img src="assets/logo.png?v=2" alt="Elumina IA" width="900" height="266" class="footer-logo">
+            <div class="footer-links">
+                <a href="https://www.instagram.com/eluminaia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.linkedin.com/company/elumina-ia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://wa.me/558181587312" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="mailto:contato@eluminaia.com">contato@eluminaia.com</a>
             </div>
-            <div
-                class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-                <p>&copy; 2026 Elumina IA. Todos os direitos reservados.</p>
-                <div class="flex gap-6">
-                    <a href="index.html?modal=privacy" class="hover:text-white transition-colors">Privacidade</a>
-                    <a href="index.html?modal=terms" class="hover:text-white transition-colors">Termos</a>
-                    <button onclick="openCookiePreferences()" class="hover:text-white transition-colors">Cookies</button>
-                </div>
+        </div>
+        <div class="wrap footer-base">
+            <p>&copy; 2026 Elumina IA</p>
+            <div>
+                <button onclick="openModal('modal-privacy')">Privacidade</button>
+                <button onclick="openModal('modal-terms')">Termos</button>
+                <button onclick="openCookiePreferences()">Cookies</button>
             </div>
         </div>
     </footer>
 
-    <script src="script.js?v=20260818-ajustes10"></script>
+    <!-- Privacy Modal -->
+    <div id="modal-privacy" class="modal opacity-0 pointer-events-none"
+        role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title" aria-hidden="true" tabindex="-1">
+        <div class="modal-panel scale-95">
+            <!-- Header -->
+            <div class="modal-head">
+                <h2 id="modal-privacy-title" class="modal-title">Política de Privacidade</h2>
+                <button onclick="closeModal('modal-privacy')" aria-label="Fechar política de privacidade" class="modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <!-- Content -->
+            <div class="modal-body legal">
+                <p class="legal-date">Última atualização: Novembro de 2025</p>
+
+                <h3>1. Visão Geral</h3>
+                <p>Esta Política de Privacidade descreve como a Elumina ("nós", "nosso") coleta, usa, armazena e protege
+                    as informações pessoais dos visitantes ("você") do nosso site eluminaia.com.</p>
+                <p>Ao acessar ou usar nosso site, você concorda com os termos desta Política de Privacidade.</p>
+
+                <h3>2. Informações que Coletamos</h3>
+                <p>Coletamos informações de duas formas:</p>
+                <ul>
+                    <li><strong>a) Informações Fornecidas Voluntariamente por Você:</strong>
+                        <br>Formulários de Contato: Quando você preenche nosso formulário de contato (na página "Sobre
+                        Nós" ou outras), coletamos seu nome, e-mail e a mensagem que você nos envia.
+                        <br>Agendamento de Diagnóstico: Quando você agenda um diagnóstico (através do nosso link de
+                        agendamento, como o Calendly), podemos coletar seu nome, e-mail e número de telefone para
+                        gerenciar a reunião.
+                    </li>
+                    <li><strong>b) Informações Coletadas Automaticamente:</strong>
+                        <br>Cookies e Analytics: Com sua autorização, usamos cookies e serviços de análise (como o
+                        Google Analytics) para entender como os visitantes usam nosso site. Isso pode incluir seu
+                        endereço IP, tipo de navegador, páginas visitadas e o tempo gasto no site. Esses dados são
+                        usados de forma agregada para melhorar nossa performance. A análise não é carregada quando você recusa.
+                    </li>
+                </ul>
+
+                <h3>3. Como Usamos Suas Informações</h3>
+                <p>Usamos suas informações pessoais para os seguintes propósitos:</p>
+                <ul>
+                    <li>Responder às suas solicitações: Para retornar o contato feito através de nossos formulários.
+                    </li>
+                    <li>Gerenciar agendamentos: Para confirmar e realizar as reuniões de diagnóstico.</li>
+                    <li>Melhorar nosso site: Para analisar o tráfego e entender quais seções do nosso site são mais
+                        eficazes (Analytics).</li>
+                    <li>Marketing (com consentimento): Caso você se inscreva em nossa newsletter (no Blog), usaremos seu
+                        e-mail para enviar "Insights Elumina" e novidades.</li>
+                </ul>
+
+                <h3>4. Compartilhamento de Informações</h3>
+                <p>A Elumina não vende suas informações pessoais.</p>
+                <p>Podemos compartilhar suas informações apenas com provedores de serviços terceirizados que nos ajudam
+                    a operar o site, como:</p>
+                <ul>
+                    <li>Plataformas de Agendamento (ex: Calendly): Para gerenciar os diagnósticos.</li>
+                    <li>Processadores de Formulários (ex: Formspree): Para nos entregar com segurança as mensagens dos
+                        formulários.</li>
+                    <li>Plataformas de Analytics (ex: Google Analytics): Para análise de tráfego.</li>
+                </ul>
+                <p>Exigimos que esses provedores protejam suas informações e as usem apenas para os fins contratados.
+                </p>
+
+                <h3>5. Seus Direitos (LGPD)</h3>
+                <p>Em conformidade com a Lei Geral de Proteção de Dados (LGPD), você tem o direito de:</p>
+                <ul>
+                    <li>Acessar seus dados pessoais que possuímos.</li>
+                    <li>Corrigir dados incompletos, inexatos ou desatualizados.</li>
+                    <li>Solicitar a exclusão de seus dados.</li>
+                    <li>Opor-se ao processamento de seus dados.</li>
+                </ul>
+                <p>Para exercer seus direitos, entre em contato conosco pelo e-mail: contato@eluminaia.com.</p>
+
+                <h3>6. Segurança dos Dados</h3>
+                <p>Empregamos medidas de segurança técnicas e administrativas razoáveis para proteger suas informações.
+                    No entanto, nenhum sistema de transmissão pela internet é 100% seguro.</p>
+
+                <h3>7. Alterações nesta Política</h3>
+                <p>Podemos atualizar esta Política de Privacidade periodicamente. A data da última atualização será
+                    sempre indicada no topo desta página.</p>
+
+                <h3>8. Fale Conosco</h3>
+                <p>Se você tiver qualquer dúvida sobre esta Política de Privacidade, entre em contato conosco pelo
+                    e-mail: contato@eluminaia.com.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="modal-terms" class="modal opacity-0 pointer-events-none"
+        role="dialog" aria-modal="true" aria-labelledby="modal-terms-title" aria-hidden="true" tabindex="-1">
+        <div class="modal-panel scale-95">
+            <!-- Header -->
+            <div class="modal-head">
+                <h2 id="modal-terms-title" class="modal-title">Termos de Uso</h2>
+                <button onclick="closeModal('modal-terms')" aria-label="Fechar termos de uso" class="modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <!-- Content -->
+            <div class="modal-body legal">
+                <p class="legal-date">Última atualização: Novembro de 2025</p>
+
+                <h3>1. Aceitação dos Termos</h3>
+                <p>Bem-vindo ao site da Elumina ("Elumina", "nós", "nosso"). Estes Termos de Uso regem seu acesso e uso
+                    do nosso site eluminaia.com e todos os seus subdomínios, incluindo nosso Blog ("Insights Elumina").
+                </p>
+                <p>Ao acessar ou usar nosso site, você concorda em cumprir e estar vinculado a estes Termos de Uso e à
+                    nossa Política de Privacidade. Se você não concordar com estes termos, não utilize nosso site.</p>
+
+                <h3>2. Propriedade Intelectual</h3>
+                <p>Todo o conteúdo presente neste site - incluindo, mas não se limitando a textos, gráficos, logotipos,
+                    ícones, imagens, artigos de blog e o nome "Elumina" - é propriedade exclusiva da Elumina e protegido
+                    pelas leis brasileiras de direitos autorais e propriedade intelectual.</p>
+                <p>Nenhuma parte do site pode ser copiada, reproduzida, republicada, distribuída ou transmitida de
+                    qualquer forma sem nossa autorização prévia por escrito.</p>
+
+                <h3>3. Uso Permitido e Restrições</h3>
+                <p>Você concorda em usar o site apenas para fins legais e de maneira que não infrinja os direitos de, ou
+                    restrinja o uso por, qualquer terceiro.</p>
+                <p>Você está proibido de:</p>
+                <ul>
+                    <li>Usar o site para fins fraudulentos ou ilegais.</li>
+                    <li>Tentar obter acesso não autorizado aos nossos sistemas ou redes.</li>
+                    <li>Transmitir qualquer material que seja difamatório, ofensivo ou obsceno.</li>
+                    <li>Interferir no funcionamento adequado do site (ex: spam, vírus).</li>
+                </ul>
+
+                <h3>4. Isenção de Responsabilidade (Conteúdo do Blog)</h3>
+                <p>O conteúdo fornecido em nosso site, especialmente em nosso Blog "Insights Elumina", é apenas para
+                    fins informativos e educacionais.</p>
+                <p>As informações não constituem conselho profissional, financeiro, jurídico ou médico. A Elumina não se
+                    responsabiliza por quaisquer decisões ou ações tomadas com base no conteúdo do nosso site. Sempre
+                    consulte um profissional qualificado para conselhos específicos sobre sua situação.</p>
+
+                <h3>5. Links de Terceiros</h3>
+                <p>Nosso site pode conter links para sites de terceiros que não são de nossa propriedade ou controle
+                    (por exemplo, links de agendamento como Calendly, redes sociais ou processadores de formulários como
+                    Formspree).</p>
+                <p>Não somos responsáveis pelo conteúdo ou pelas práticas de privacidade desses sites de terceiros.
+                    Recomendamos que você leia os termos e as políticas de privacidade de qualquer site de terceiro que
+                    visitar.</p>
+
+                <h3>6. Limitação de Responsabilidade</h3>
+                <p>Na extensão máxima permitida pela lei, a Elumina não será responsável por quaisquer danos diretos,
+                    indiretos, incidentais ou consequenciais resultantes do uso ou da incapacidade de usar nosso site ou
+                    seu conteúdo.</p>
+
+                <h3>7. Modificações dos Termos</h3>
+                <p>Reservamo-nos o direito de modificar estes Termos de Uso a qualquer momento. Quaisquer alterações
+                    entrarão em vigor imediatamente após a publicação no site. A data da "Última Atualização" no topo
+                    desta página será alterada.</p>
+
+                <h3>Dúvidas sobre os Termos?</h3>
+                <p>Se você tiver alguma dúvida sobre estes Termos de Uso, entre em contato conosco em:
+                    contato@eluminaia.com</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=20261201-blog"></script>
+    <script src="site.js?v=20261201b"></script>
 </body>
 
 </html>
