@@ -52,11 +52,11 @@ def head(title, description, path, extra='', robots=''):
     <meta property="og:url" content="{url}">
     <meta property="og:title" content="{t}">
     <meta property="og:description" content="{d}">
-    <meta property="og:image" content="{BASE}/assets/og-image.png?v=2">
+    <meta property="og:image" content="{BASE}/assets/og-image.png?v=3">
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:title" content="{t}">
     <meta property="twitter:description" content="{d}">
-    <meta property="twitter:image" content="{BASE}/assets/og-image.png?v=2">
+    <meta property="twitter:image" content="{BASE}/assets/og-image.png?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="{FONTS}" rel="stylesheet">

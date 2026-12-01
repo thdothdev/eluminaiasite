@@ -23,13 +23,17 @@
             options: ['WhatsApp', 'Planilhas', 'CRM', 'Sistema de gestão (ERP)', 'Agenda online', 'E-mail', 'Nenhuma em especial']
         },
         {
-            key: 'equipe', type: 'single', title: 'Quantas pessoas participam desse processo?',
-            options: ['Só eu', '2 a 10', '11 a 50', 'Mais de 50']
+            key: 'volume', type: 'single', title: 'Quantos atendimentos ou pedidos vocês têm por mês?', hint: 'Uma estimativa já ajuda',
+            options: ['Até 100', 'De 100 a 500', 'De 500 a 2.000', 'Mais de 2.000', 'Não sei dizer']
+        },
+        {
+            key: 'faturamento', type: 'single', title: 'Qual é o faturamento mensal aproximado?', hint: 'Serve só para dimensionar a solução',
+            options: ['Até R$ 50 mil', 'De R$ 50 mil a R$ 200 mil', 'De R$ 200 mil a R$ 1 milhão', 'Acima de R$ 1 milhão', 'Prefiro não informar']
         },
         { key: 'detalhe', type: 'text', title: 'Quer contar mais alguma coisa?', hint: 'Opcional. Ajuda a chegar na conversa com contexto' }
     ];
 
-    const LABELS = { negocio: 'Negócio', trava: 'O que trava hoje', ferramentas: 'Ferramentas', equipe: 'Pessoas no processo' };
+    const LABELS = { negocio: 'Negócio', trava: 'O que trava hoje', ferramentas: 'Ferramentas', volume: 'Atendimentos ou pedidos por mês', faturamento: 'Faturamento mensal' };
 
     let dlg = null, step = 0;
     const answers = {};
@@ -134,7 +138,7 @@
     function summaryRows() {
         const rows = [];
         if (answers.nome) rows.push(['Nome', answers.nome]);
-        ['negocio', 'trava', 'ferramentas', 'equipe'].forEach(k => {
+        ['negocio', 'trava', 'ferramentas', 'volume', 'faturamento'].forEach(k => {
             const v = answers[k];
             if (v && (!Array.isArray(v) || v.length)) rows.push([LABELS[k], Array.isArray(v) ? v.join('; ') : v]);
         });
