@@ -286,7 +286,7 @@ function renderBlogGrid(containerIdOrElement, posts) {
     container.innerHTML = posts.map((post, index) => `
         <article class="insight-card insight-${phases[index % phases.length].normalize('NFD').replace(/[\u0300-\u036f]/g, '')} reveal">
             <div class="insight-meta">
-                <span>${String(index + 1).padStart(2, '0')} / ${phases[index % phases.length]} · ${formatDate(post.date)}</span>
+                <span>${formatDate(post.date)}</span>
                 <i data-lucide="${post.icon || 'binary'}"></i>
             </div>
             <h3>${post.title}</h3>
