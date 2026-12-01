@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const baseUrl = 'https://eluminaia.com';
+const baseUrl = 'https://eluminaia.vercel.app';
 const postsPath = path.join(__dirname, 'data', 'editorial-posts.json');
 const sitemapPath = path.join(__dirname, 'sitemap.xml');
 
@@ -10,6 +10,9 @@ const staticPages = [
     { url: '/', changefreq: 'daily', priority: '1.0' },
     { url: '/index.html', changefreq: 'daily', priority: '1.0' },
     { url: '/blog.html', changefreq: 'daily', priority: '0.8' },
+    { url: '/agentes-de-ia.html', changefreq: 'monthly', priority: '0.9' },
+    { url: '/sistemas-sob-medida.html', changefreq: 'monthly', priority: '0.9' },
+    { url: '/integracoes.html', changefreq: 'monthly', priority: '0.9' },
 ];
 
 function generateSitemap() {

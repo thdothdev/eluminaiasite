@@ -1,55 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://eluminaia.com/</loc>
-    <lastmod>2026-07-30</lastmod>
+    <loc>https://eluminaia.vercel.app/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://eluminaia.com/index.html</loc>
-    <lastmod>2026-07-30</lastmod>
+    <loc>https://eluminaia.vercel.app/index.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://eluminaia.com/blog.html</loc>
-    <lastmod>2026-07-30</lastmod>
+    <loc>https://eluminaia.vercel.app/blog.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://eluminaia.com/blog-post.html?slug=mapear-processo-antes-da-ia</loc>
+    <loc>https://eluminaia.vercel.app/agentes-de-ia.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eluminaia.vercel.app/sistemas-sob-medida.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eluminaia.vercel.app/integracoes.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eluminaia.vercel.app/blog-post.html?slug=mapear-processo-antes-da-ia</loc>
     <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eluminaia.com/blog-post.html?slug=agente-automacao-ou-sistema</loc>
+    <loc>https://eluminaia.vercel.app/blog-post.html?slug=agente-automacao-ou-sistema</loc>
     <lastmod>2026-07-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eluminaia.com/blog-post.html?slug=automacao-observavel</loc>
+    <loc>https://eluminaia.vercel.app/blog-post.html?slug=automacao-observavel</loc>
     <lastmod>2026-07-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eluminaia.com/blog-post.html?slug=conectar-sistemas-sem-ilhas</loc>
+    <loc>https://eluminaia.vercel.app/blog-post.html?slug=conectar-sistemas-sem-ilhas</loc>
     <lastmod>2026-07-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eluminaia.com/blog-post.html?slug=ia-com-contexto</loc>
+    <loc>https://eluminaia.vercel.app/blog-post.html?slug=ia-com-contexto</loc>
     <lastmod>2026-07-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eluminaia.com/blog-post.html?slug=automacao-para-qualquer-setor</loc>
+    <loc>https://eluminaia.vercel.app/blog-post.html?slug=automacao-para-qualquer-setor</loc>
     <lastmod>2026-06-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

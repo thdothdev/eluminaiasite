@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eluminaia.vercel.app/sitemap.xml

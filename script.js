@@ -331,7 +331,7 @@ async function initBlogSystem() {
 // Helper: Write per-article SEO/OG/Twitter meta tags into <head>
 function updateMetaTags(post) {
     const pageTitle = `${post.title} | Elumina IA`;
-    const url = `https://eluminaia.com/blog-post.html?slug=${post.slug}`;
+    const url = `https://eluminaia.vercel.app/blog-post.html?slug=${post.slug}`;
 
     document.title = pageTitle;
     document.getElementById('meta-description')?.setAttribute('content', post.summary);
@@ -359,7 +359,7 @@ function updateMetaTags(post) {
             publisher: {
                 '@type': 'Organization',
                 name: 'Elumina IA',
-                logo: { '@type': 'ImageObject', url: 'https://eluminaia.com/assets/logo-marca.png' }
+                logo: { '@type': 'ImageObject', url: 'https://eluminaia.vercel.app/assets/logo-marca.png' }
             }
         });
     }

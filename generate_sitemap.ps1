@@ -1,4 +1,4 @@
-$baseUrl = "https://eluminaia.com"
+$baseUrl = "https://eluminaia.vercel.app"
 $postsPath = Join-Path $PSScriptRoot "data\blog-posts.json"
 $sitemapPath = Join-Path $PSScriptRoot "sitemap.xml"
 

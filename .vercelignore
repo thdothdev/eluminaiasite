@@ -12,3 +12,7 @@ tailwind-config.js
 
 # Gerador de carrossel — ferramenta interna, não faz parte do site.
 carrossel/
+
+# Gerador das páginas de serviço e da 404 — ferramenta local.
+generate_pages.py
+og-image.html
