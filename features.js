@@ -46,7 +46,7 @@
             <div class="diag-panel">
                 <header class="diag-head">
                     <div>
-                        <span class="tag">Diagnóstico inicial</span>
+                        <span class="tag">Diagnóstico gratuito</span>
                         <p class="diag-count mono" aria-live="polite"></p>
                     </div>
                     <button type="button" class="modal-close" data-diag-close aria-label="Fechar diagnóstico"><i data-lucide="x"></i></button>
@@ -88,7 +88,7 @@
         if (done) {
             form.innerHTML = `
                 <h2 id="diag-title">Seu diagnóstico está pronto para enviar</h2>
-                <p class="diag-sub">Confira o resumo. Ao enviar, o WhatsApp abre com a mensagem já escrita para a Elumina.</p>
+                <p class="diag-sub">Confira o resumo. Ao enviar, o WhatsApp abre com a mensagem já escrita para a Elumina. O diagnóstico é gratuito e sem compromisso.</p>
                 <dl class="diag-summary">${summaryRows().map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
             next.innerHTML = 'Enviar pelo WhatsApp <i data-lucide="arrow-up-right"></i>';
             next.disabled = false;

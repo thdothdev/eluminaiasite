@@ -134,7 +134,7 @@ def service_page(p):
                 <p class="fade-in" style="--d: 0.5s">{html.escape(p['lead'])}</p>
                 <div class="hero-actions fade-in" style="--d: 0.65s">
                     <a class="btn btn-primary" data-magnetic data-diagnostico href="{WA}" target="_blank" rel="noopener noreferrer">
-                        Fazer diagnóstico inicial <i data-lucide="arrow-up-right"></i>
+                        Fazer diagnóstico gratuito <i data-lucide="arrow-up-right"></i>
                     </a>
                 </div>
             </div>
@@ -164,7 +164,7 @@ def service_page(p):
             <div class="wrap faq-grid">
                 <header class="section-head reveal">
                     <h2>Perguntas<br><span class="dim">frequentes</span></h2>
-                    <p>Ficou outra dúvida? O diagnóstico inicial é o melhor lugar para ela.</p>
+                    <p>Ficou outra dúvida? O diagnóstico gratuito é o melhor lugar para ela.</p>
                 </header>
                 <div class="faq-list">
 {faq}
@@ -178,7 +178,7 @@ def service_page(p):
                 <h2>{html.escape(p['cta'])}</h2>
                 <p>Conte o que acontece hoje. A conversa começa pelo problema, não pela ferramenta.</p>
                 <a class="btn btn-primary btn-lg" data-magnetic data-diagnostico href="{WA}" target="_blank" rel="noopener noreferrer">
-                    Fazer diagnóstico inicial <i data-lucide="arrow-up-right"></i>
+                    Fazer diagnóstico gratuito <i data-lucide="arrow-up-right"></i>
                 </a>
                 <div class="other-services">
                     <span class="mono">Outras frentes</span>
